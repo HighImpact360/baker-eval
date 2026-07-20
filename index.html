@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baker College Program Director Performance Evaluation</title>
+    <style>
+        :root {
+            --baker-red: #BE1E2D;
+            --baker-red-dark: #9A1824;
+            --baker-red-light: #E8323F;
+            --baker-black: #1A1A1A;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --white: #FFFFFF;
+            --success: #059669;
+            --warning: #D97706;
+            --focus-ring: 0 0 0 3px rgba(190, 30, 45, 0.3);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--gray-100); color: var(--gray-800); line-height: 1.6; font-size: 16px; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--baker-red); color: var(--white); padding: 8px 16px; z-index: 10000; transition: top 0.3s; }
+        .skip-link:focus { top: 0; }
+        .header { background: var(--white); border-bottom: 4px solid var(--baker-red); padding: 16px 24px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header-content { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .header-left { display: flex; align-items: center; gap: 16px; }
+        .header-logo { height: 50px; width: auto; }
+        .header-title { font-size: 1.1rem; font-weight: 700; color: var(--baker-black); }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .btn:focus { outline: none; box-shadow: var(--focus-ring); }
+        .btn-primary { background: var(--baker-red); color: var(--white); }
+        .btn-primary:hover { background: var(--baker-red-dark); }
+        .btn-secondary { background: var(--gray-200); color: var(--gray-700); }
+        .btn-secondary:hover { background: var(--gray-300); }
+        .btn-success { background: var(--success); color: var(--white); }
+        .btn-success:hover { background: #047857; }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+        .form-card { background: var(--white); border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid var(--gray-200); border-left: 4px solid var(--baker-red); }
+        .form-card h2 { color: var(--baker-red); font-size: 1.25rem; margin-bottom: 8px; }
+        .form-card h3 { color: var(--baker-red-dark); font-size: 1.1rem; margin: 20px 0 8px; }
+        .section-description { color: var(--gray-600); font-size: 0.92rem; margin-bottom: 20px; line-height: 1.7; }
+        .field-group { margin-bottom: 20px; }
+        .field-group label { display: block; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; font-size: 0.92rem; }
+        .field-group input[type="text"], .field-group input[type="email"], .field-group input[type="date"], .field-group input[type="password"], .field-group textarea, .field-group select { width: 100%; padding: 10px 14px; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit; }
+        .field-group input:focus, .field-group textarea:focus, .field-group select:focus { outline: none; border-color: var(--baker-red); box-shadow: var(--focus-ring); }
+        .field-group textarea { min-height: 120px; resize: vertical; }
+        .required { color: var(--baker-red); }
+        .radio-group { display: flex; flex-direction: column; gap: 8px; }
+        .radio-option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--gray-200); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .radio-option:hover { background: var(--gray-50); border-color: var(--baker-red); }
+        .radio-option.selected { background: #FEF2F2; border-color: var(--baker-red); }
+        .radio-option input[type="radio"] { accent-color: var(--baker-red); width: 18px; height: 18px; }
+        .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+        .checkbox-option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--gray-200); border-radius: 6px; }
+        .checkbox-option input[type="checkbox"] { accent-color: var(--baker-red); width: 18px; height: 18px; }
+        .form-section { display: none; }
+        .form-section.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; padding: 12px; background: var(--white); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .section-nav button { padding: 6px 10px; border: 1px solid var(--gray-200); border-radius: 4px; background: var(--white); color: var(--gray-600); font-size: 0.75rem; cursor: pointer; transition: all 0.2s; }
+        .section-nav button.active { background: var(--baker-red); color: var(--white); border-color: var(--baker-red); }
+        .section-nav button:hover:not(.active) { background: var(--gray-50); border-color: var(--baker-red); }
+        .progress-bar { height: 6px; background: var(--gray-200); border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--baker-red); border-radius: 3px; transition: width 0.3s; }
+        .progress-text { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 4px; text-align: right; }
+        .eval-code-display { background: #FEF2F2; border: 2px solid var(--baker-red); border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 20px; }
+        .eval-code-display .code-label { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 4px; }
+        .eval-code-display .code { font-size: 1.5rem; font-weight: 700; color: var(--baker-red); font-family: monospace; letter-spacing: 3px; }
+        .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .status-badge.pd { background: #DBEAFE; color: #1E40AF; }
+        .status-badge.supervisor { background: #D1FAE5; color: #065F46; }
+        .rubric-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+        .rubric-table th, .rubric-table td { padding: 10px 12px; border: 1px solid var(--gray-200); text-align: left; }
+        .rubric-table th { background: var(--baker-red); color: var(--white); font-weight: 600; }
+        .rubric-table tr:nth-child(even) { background: var(--gray-50); }
+        .score-badge { display: inline-block; background: var(--baker-red); color: var(--white); width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-weight: 700; font-size: 0.85rem; }
+        .login-screen { max-width: 500px; margin: 60px auto; padding: 40px; background: var(--white); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid var(--baker-red); }
+        .login-screen h1 { color: var(--baker-red); font-size: 1.4rem; margin: 16px 0 8px; }
+        .login-screen p { color: var(--gray-500); margin-bottom: 24px; font-size: 0.92rem; }
+        .login-screen .logo-large { height: 70px; margin-bottom: 8px; }
+        .rubric-toggle { position: fixed; right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: right center; background: var(--baker-red); color: var(--white); border: none; padding: 8px 16px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 0.8rem; font-weight: 600; z-index: 999; }
+        .rubric-panel { position: fixed; right: -320px; top: 0; width: 320px; height: 100%; background: var(--white); box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 1001; padding: 24px; overflow-y: auto; transition: right 0.3s; }
+        .rubric-panel.open { right: 0; }
+        .rubric-panel h3 { color: var(--baker-red); margin-bottom: 16px; }
+        .supervisor-section { border-left-color: var(--success); }
+        .supervisor-section h2, .supervisor-section h3 { color: var(--success); }
+        .consensus-section { border-left-color: #7C3AED; }
+        .consensus-section h2 { color: #7C3AED; }
+        .teaching-conditional { display: none; margin-top: 20px; padding-top: 20px; border-top: 2px dashed var(--gray-200); }
+        .teaching-conditional.visible { display: block; animation: fadeIn 0.3s ease; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--gray-800); color: var(--white); padding: 12px 20px; border-radius: 8px; font-size: 0.9rem; z-index: 9999; display: none; animation: fadeIn 0.3s; }
+        .toast.success { background: var(--success); }
+        .disclaimer-text { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; padding: 16px; font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; font-style: italic; margin-bottom: 24px; }
+        @media (max-width: 768px) { .container { padding: 16px 8px; } .form-card { padding: 20px 16px; } .section-nav { gap: 3px; } .section-nav button { font-size: 0.65rem; padding: 4px 6px; } .header-content { flex-direction: column; align-items: flex-start; } }
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen" role="main" aria-label="Login">
+        <img src="data:image/jpeg;base64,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" alt="Baker College Logo" class="logo-large">
+        <h1>Program Director Performance Evaluation</h1>
+        <p>Evaluation form for program directors covering leadership, operational, and instructional performance.</p>
+
+        <div class="field-group" style="text-align:left;">
+            <label for="loginRole" style="font-weight:700; font-size:1rem;">Step 1: Select Your Role <span class="required">*</span></label>
+            <select id="loginRole" aria-required="true" onchange="updateLoginView()">
+                <option value="">Choose your role...</option>
+                <option value="pd">Evaluatee/Program Director (Start or Continue Your Evaluation)</option>
+                <option value="supervisor">Evaluator/Dean/Supervisor (Complete Your Evaluation Section)</option>
+            </select>
+        </div>
+
+        <div class="field-group" style="text-align:left;">
+            <label for="masterPassword" style="font-weight:700; font-size:1rem;">Step 2: Enter Access Password <span class="required">*</span></label>
+            <input type="password" id="masterPassword" placeholder="Enter the shared access password" aria-required="true">
+            <small style="color:var(--gray-500); display:block; margin-top:4px;">This password is provided by your administrator.</small>
+        </div>
+
+        <div id="codeSection" style="display:none; text-align:left;">
+            <div class="field-group">
+                <label for="evalCode" style="font-weight:700; font-size:1rem;">Step 3: Evaluation Code</label>
+                <input type="text" id="evalCode" placeholder="" aria-required="false" style="text-transform: uppercase; letter-spacing: 2px; font-family: monospace; font-size: 1.1rem;">
+                <small id="codeHelp" style="color:var(--gray-500); display:block; margin-top:4px;"></small>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%; padding:14px; font-size:1.05rem; margin-top:8px;" onclick="handleLogin()" id="loginBtn">Enter Evaluation</button>
+        <div id="loginError" style="color: var(--baker-red); margin-top: 12px; font-size: 0.9rem; display:none; background:#FEF2F2; padding:10px 14px; border-radius:6px; border:1px solid #FECACA;" role="alert"></div>
+    </div>
+
+    <!-- MAIN FORM -->
+    <div id="mainForm" style="display:none;">
+        <header class="header" role="banner">
+            <div class="header-content">
+                <div class="header-left">
+                    <img src="data:image/jpeg;base64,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" alt="Baker College Logo" class="header-logo">
+                    <span class="header-title">Program Director Performance Evaluation</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-sm" onclick="saveProgress()" aria-label="Save progress">&#128190; Save</button>
+                    <button class="btn btn-primary btn-sm" onclick="exportPDF()" aria-label="Export as PDF">&#128196; Export PDF</button>
+                    <button class="btn btn-secondary btn-sm" onclick="logout()" aria-label="Log out">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="container" role="main">
+            <div class="eval-code-display" id="evalCodeBanner">
+                <div class="code-label">Your Evaluation Code (share with your Evaluator/Dean/Supervisor)</div>
+                <div class="code" id="displayCode">BC-XXXXXX</div>
+                <button class="btn btn-sm btn-secondary" onclick="copyCode()" style="margin-top:8px;">Copy Code</button>
+            </div>
+
+            <div class="progress-text" id="progressText">Section 1 of 14</div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="progressFill" style="width: 7%"></div>
+            </div>
+
+            <nav class="section-nav" role="navigation" aria-label="Form sections">
+                <button class="active" onclick="goToSection(0)">Info</button>
+                <button onclick="goToSection(1)">Instructions</button>
+                <button onclick="goToSection(2)">Leadership</button>
+                <button onclick="goToSection(3)">Quality</button>
+                <button onclick="goToSection(4)">Faculty</button>
+                <button onclick="goToSection(5)">Students</button>
+                <button onclick="goToSection(6)">Operations</button>
+                <button onclick="goToSection(7)">Collaboration</button>
+                <button onclick="goToSection(8)">Prof. Dev.</button>
+                <button onclick="goToSection(9)">Teaching</button>
+                <button onclick="goToSection(10)">Goals</button>
+                <button onclick="goToSection(11)">Summary</button>
+                <button onclick="goToSection(12)">Consensus</button>
+                <button onclick="goToSection(13)">Agreement</button>
+            </nav>
+
+            <!-- SECTION 0: General Information -->
+            <div class="form-section active" id="section-0">
+                <div class="form-card">
+                    <h2>General Information</h2>
+                    <div class="field-group">
+                        <label for="q1_email">Email <span class="required">*</span></label>
+                        <input type="email" id="q1_email" name="q1_email" required aria-required="true">
+                    </div>
+                    <div class="field-group">
+                        <label for="q2_evaluatee">Evaluatee/Program Director Name</label>
+                        <input type="text" id="q2_evaluatee" name="q2_evaluatee">
+                    </div>
+                    <div class="field-group">
+                        <label for="q3_program">Program</label>
+                        <input type="text" id="q3_program" name="q3_program">
+                    </div>
+                    <div class="field-group">
+                        <label for="q4_evaluator">Evaluator/Dean/Supervisor Name</label>
+                        <input type="text" id="q4_evaluator" name="q4_evaluator">
+                    </div>
+                    <div class="field-group">
+                        <label>Evaluation Period</label>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)">
+                                <input type="radio" name="q5_period" value="Annual (12 month)" id="q5_annual">
+                                <label for="q5_annual">Annual (12 month)</label>
+                            </div>
+                            <div class="radio-option" onclick="selectRadio(this)">
+                                <input type="radio" name="q5_period" value="Biannual (24 month)" id="q5_biannual">
+                                <label for="q5_biannual">Biannual (24 month)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q6_date">Date of Evaluation</label>
+                        <input type="date" id="q6_date" name="q6_date">
+                    </div>
+                </div>
+                <div style="text-align:right; margin-top:16px;">
+                    <button class="btn btn-primary" onclick="goToSection(1)">Next: Instructions &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 1: Instructions -->
+            <div class="form-section" id="section-1">
+                <div class="form-card">
+                    <h2>Instructions for Completing the Evaluatee/Program Director Self-Assessment and Evaluator/Dean/Supervisor Evaluation</h2>
+                    <div class="section-description">
+                        <p style="margin-bottom:12px;">Program Directors should complete the self-assessment for each applicable performance area by briefly describing key accomplishments, responsibilities, outcomes, and areas for growth during the evaluation period. Include specific examples or supporting evidence when possible, and select a Self Score using the scoring scale provided.</p>
+                        <p style="margin-bottom:12px;">The Evaluator/Dean/Supervisor will review the self-assessment, provide comments and feedback, and select a Dean Score for each performance area. Select <strong>N/A</strong> only when a category does not apply to the position, program, or evaluation period.</p>
+                        <p style="margin-bottom:12px;">After all sections are completed, the Evaluatee/Program Director and Evaluator/Dean/Supervisor should review the evaluation together, complete the Overall Summary and Development Plan, identify action steps and target dates, and sign and date the form.</p>
+                        <p>Please refer to the Score, Descriptor, and Description below:</p>
+                    </div>
+                    <h3 style="color:var(--baker-red); margin: 16px 0 12px;">Scoring Scale</h3>
+                    <table class="rubric-table" role="table" aria-label="Scoring Scale">
+                        <thead><tr><th>Score</th><th>Descriptor</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="score-badge">4</span></td><td><strong>Exceeds Expectations</strong></td><td>Performance consistently exceeds standards and demonstrates exceptional initiative and leadership.</td></tr>
+                            <tr><td><span class="score-badge">3</span></td><td><strong>Meets Expectations</strong></td><td>Performance consistently meets established standards and objectives.</td></tr>
+                            <tr><td><span class="score-badge" style="background:var(--warning)">2</span></td><td><strong>Growth Opportunity</strong></td><td>Performance partially meets standards; improvement and development needed in specific areas.</td></tr>
+                            <tr><td><span class="score-badge" style="background:var(--baker-red-light)">1</span></td><td><strong>Does Not Meet Expectations</strong></td><td>Performance does not meet established standards; immediate improvement required.</td></tr>
+                            <tr><td><span style="font-weight:700; color:var(--gray-500);">N/A</span></td><td><strong>Not Applicable</strong></td><td>Area does not apply to current position or reporting period.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(0)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(2)">Next: Leadership &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Leadership and Management -->
+            <div class="form-section" id="section-2">
+                <div class="form-card">
+                    <h2>1. Leadership and Management</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise demonstrated leadership, collaboration, and Baker College values.</p>
+                    <div class="field-group">
+                        <label>Leadership and Management - Evaluatee/Program Director Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q7_leadership_pd_score" value="4" id="q7_4"><label for="q7_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q7_leadership_pd_score" value="3" id="q7_3"><label for="q7_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q7_leadership_pd_score" value="2" id="q7_2"><label for="q7_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q7_leadership_pd_score" value="1" id="q7_1"><label for="q7_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q7_leadership_pd_score" value="NA" id="q7_na"><label for="q7_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q8_leadership_pd_text">Leadership & Management - Evaluatee/Program Director Self-Assessment:</label>
+                        <textarea id="q8_leadership_pd_text" name="q8_leadership_pd_text" placeholder="Describe your leadership accomplishments, collaboration, and Baker College values demonstrated..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Leadership & Management - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q9_leadership_sup_score" value="4" id="q9_4"><label for="q9_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q9_leadership_sup_score" value="3" id="q9_3"><label for="q9_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q9_leadership_sup_score" value="2" id="q9_2"><label for="q9_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q9_leadership_sup_score" value="1" id="q9_1"><label for="q9_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q9_leadership_sup_score" value="NA" id="q9_na"><label for="q9_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q10_leadership_sup_text">Leadership & Management - Evaluator/Dean/Supervisor Comments:</label>
+                        <textarea id="q10_leadership_sup_text" name="q10_leadership_sup_text" placeholder="Provide feedback and comments on the Program Director's leadership performance..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(1)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(3)">Next: Program Quality &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Program Quality & Accreditation -->
+            <div class="form-section" id="section-3">
+                <div class="form-card">
+                    <h2>Program Quality & Accreditation <em>(Only where applicable)</em></h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise monitored curriculum and outcomes, completed assessment and advisory board responsibilities, and maintained accreditation and industry standards.</p>
+                    <div class="field-group">
+                        <label>Program Quality & Accreditation - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q11_quality_pd_score" value="4" id="q11_4"><label for="q11_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q11_quality_pd_score" value="3" id="q11_3"><label for="q11_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q11_quality_pd_score" value="2" id="q11_2"><label for="q11_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q11_quality_pd_score" value="1" id="q11_1"><label for="q11_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q11_quality_pd_score" value="NA" id="q11_na"><label for="q11_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q12_quality_pd_text">Program Quality & Accreditation - Self-Assessment:</label>
+                        <textarea id="q12_quality_pd_text" name="q12_quality_pd_text" placeholder="Describe how you monitored curriculum, outcomes, assessment, advisory board responsibilities, and accreditation standards..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Program Quality and Accreditation - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q13_quality_sup_score" value="4" id="q13_4"><label for="q13_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q13_quality_sup_score" value="3" id="q13_3"><label for="q13_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q13_quality_sup_score" value="2" id="q13_2"><label for="q13_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q13_quality_sup_score" value="1" id="q13_1"><label for="q13_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q13_quality_sup_score" value="NA" id="q13_na"><label for="q13_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q14_quality_sup_text">Program Quality & Accreditation - Evaluator/Dean/Supervisor Comments:</label>
+                        <textarea id="q14_quality_sup_text" name="q14_quality_sup_text" placeholder="Provide feedback on program quality and accreditation efforts..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(2)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(4)">Next: Faculty Support &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 4: Faculty Support & Development -->
+            <div class="form-section" id="section-4">
+                <div class="form-card">
+                    <h2>Faculty Support & Development</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise supported, evaluated, and developed faculty.</p>
+                    <div class="field-group">
+                        <label>Faculty Support & Development - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q15_faculty_pd_score" value="4" id="q15_4"><label for="q15_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q15_faculty_pd_score" value="3" id="q15_3"><label for="q15_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q15_faculty_pd_score" value="2" id="q15_2"><label for="q15_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q15_faculty_pd_score" value="1" id="q15_1"><label for="q15_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q15_faculty_pd_score" value="NA" id="q15_na"><label for="q15_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q16_faculty_pd_text">Faculty Support & Development - Self-Assessment:</label>
+                        <textarea id="q16_faculty_pd_text" name="q16_faculty_pd_text" placeholder="Describe how you supported, evaluated, and developed faculty..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Faculty Support & Development - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q17_faculty_sup_score" value="4" id="q17_4"><label for="q17_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q17_faculty_sup_score" value="3" id="q17_3"><label for="q17_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q17_faculty_sup_score" value="2" id="q17_2"><label for="q17_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q17_faculty_sup_score" value="1" id="q17_1"><label for="q17_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q17_faculty_sup_score" value="NA" id="q17_na"><label for="q17_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q18_faculty_sup_text">Faculty Support & Development - Evaluator/Dean/Supervisor Comments:</label>
+                        <textarea id="q18_faculty_sup_text" name="q18_faculty_sup_text" placeholder="Provide feedback on faculty support and development..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(3)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(5)">Next: Student Success &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Student Success & Retention -->
+            <div class="form-section" id="section-5">
+                <div class="form-card">
+                    <h2>Student Success & Retention</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise supported student success, retention, and completion.</p>
+                    <div class="field-group">
+                        <label>Student Success & Retention - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q19_student_pd_score" value="4" id="q19_4"><label for="q19_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q19_student_pd_score" value="3" id="q19_3"><label for="q19_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q19_student_pd_score" value="2" id="q19_2"><label for="q19_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q19_student_pd_score" value="1" id="q19_1"><label for="q19_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q19_student_pd_score" value="NA" id="q19_na"><label for="q19_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q20_student_pd_text">Student Success & Retention - Self-Assessment:</label>
+                        <textarea id="q20_student_pd_text" name="q20_student_pd_text" placeholder="Describe how you supported student success, retention, and completion..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Student Success & Retention - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q21_student_sup_score" value="4" id="q21_4"><label for="q21_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q21_student_sup_score" value="3" id="q21_3"><label for="q21_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q21_student_sup_score" value="2" id="q21_2"><label for="q21_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q21_student_sup_score" value="1" id="q21_1"><label for="q21_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q21_student_sup_score" value="NA" id="q21_na"><label for="q21_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q22_student_sup_text">Student Success & Retention - Evaluator/Dean/Supervisor Comments:</label>
+                        <textarea id="q22_student_sup_text" name="q22_student_sup_text" placeholder="Provide feedback on student success and retention efforts..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(4)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(6)">Next: Operations &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 6: Operational Effectiveness -->
+            <div class="form-section" id="section-6">
+                <div class="form-card">
+                    <h2>Operational Effectiveness</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise managed scheduling, budgets, compliance, and day-to-day program operations.</p>
+                    <div class="field-group">
+                        <label>Operational Effectiveness - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q23_ops_pd_score" value="4" id="q23_4"><label for="q23_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q23_ops_pd_score" value="3" id="q23_3"><label for="q23_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q23_ops_pd_score" value="2" id="q23_2"><label for="q23_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q23_ops_pd_score" value="1" id="q23_1"><label for="q23_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q23_ops_pd_score" value="NA" id="q23_na"><label for="q23_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q24_ops_pd_text">Operational Effectiveness - Self-Assessment:</label>
+                        <textarea id="q24_ops_pd_text" name="q24_ops_pd_text" placeholder="Describe how you managed scheduling, budgets, compliance, and day-to-day operations..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Operational Effectiveness - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q25_ops_sup_score" value="4" id="q25_4"><label for="q25_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q25_ops_sup_score" value="3" id="q25_3"><label for="q25_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q25_ops_sup_score" value="2" id="q25_2"><label for="q25_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q25_ops_sup_score" value="1" id="q25_1"><label for="q25_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q25_ops_sup_score" value="NA" id="q25_na"><label for="q25_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q26_ops_sup_text">Operational Effectiveness - Evaluator/Dean/Supervisor Comments:</label>
+                        <textarea id="q26_ops_sup_text" name="q26_ops_sup_text" placeholder="Provide feedback on operational effectiveness..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(5)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(7)">Next: Collaboration &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 7: Collaboration & College Engagement -->
+            <div class="form-section" id="section-7">
+                <div class="form-card">
+                    <h2>Collaboration & College Engagement</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise participated in committees, cross-departmental collaboration, and community partnerships.</p>
+                    <div class="field-group">
+                        <label>Collaboration & College Engagement - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q27_collab_pd_score" value="4" id="q27_4"><label for="q27_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q27_collab_pd_score" value="3" id="q27_3"><label for="q27_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q27_collab_pd_score" value="2" id="q27_2"><label for="q27_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q27_collab_pd_score" value="1" id="q27_1"><label for="q27_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q27_collab_pd_score" value="NA" id="q27_na"><label for="q27_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q28_collab_pd_text">Collaboration & College Engagement - Evaluatee/Program Director Self-Assessment</label>
+                        <textarea id="q28_collab_pd_text" name="q28_collab_pd_text" placeholder="Describe your participation in committees, cross-departmental collaboration, and community partnerships..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Collaboration & College Engagement - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q29_collab_sup_score" value="4" id="q29_4"><label for="q29_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q29_collab_sup_score" value="3" id="q29_3"><label for="q29_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q29_collab_sup_score" value="2" id="q29_2"><label for="q29_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q29_collab_sup_score" value="1" id="q29_1"><label for="q29_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q29_collab_sup_score" value="NA" id="q29_na"><label for="q29_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q30_collab_sup_text">Collaboration & College Engagement - Evaluator/Dean/Supervisor Comments</label>
+                        <textarea id="q30_collab_sup_text" name="q30_collab_sup_text" placeholder="Provide feedback on collaboration and college engagement..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(6)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(8)">Next: Professional Development &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 8: Professional Development -->
+            <div class="form-section" id="section-8">
+                <div class="form-card">
+                    <h2>Professional Development</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise engage in ongoing growth through certifications, conferences, discipline-specific engagement, research, or training that enhances both leadership effectiveness and teaching excellence, ensuring currency in instructional and administrative practice pursued this year.</p>
+                    <div class="field-group">
+                        <label>Professional Development - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q31_profdev_pd_score" value="4" id="q31_4"><label for="q31_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q31_profdev_pd_score" value="3" id="q31_3"><label for="q31_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q31_profdev_pd_score" value="2" id="q31_2"><label for="q31_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q31_profdev_pd_score" value="1" id="q31_1"><label for="q31_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q31_profdev_pd_score" value="NA" id="q31_na"><label for="q31_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q32_profdev_pd_text">Professional Development - Evaluatee/Program Director Self-Assessment</label>
+                        <textarea id="q32_profdev_pd_text" name="q32_profdev_pd_text" placeholder="Describe certifications, conferences, research, or training pursued this year..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Professional Development - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q33_profdev_sup_score" value="4" id="q33_4"><label for="q33_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q33_profdev_sup_score" value="3" id="q33_3"><label for="q33_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q33_profdev_sup_score" value="2" id="q33_2"><label for="q33_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q33_profdev_sup_score" value="1" id="q33_1"><label for="q33_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q33_profdev_sup_score" value="NA" id="q33_na"><label for="q33_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q34_profdev_sup_text">Professional Development - Evaluator/Dean/Supervisor Comments</label>
+                        <textarea id="q34_profdev_sup_text" name="q34_profdev_sup_text" placeholder="Provide feedback on professional development efforts..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(7)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(9)">Next: Teaching & Workload &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 9: Teaching & Workload -->
+            <div class="form-section" id="section-9">
+                <div class="form-card">
+                    <h2>Teaching & Workload</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise identify effectiveness in fulfilling assigned teaching responsibilities in balance with administrative leadership duties. Performance is measured by instructional quality, course management, timely grading and feedback, active student engagement, compliance with assessment and LMS requirements, and the ability to maintain a high standard of teaching while managing the full scope of program oversight. Ratings should reflect both instructional excellence and responsible workload management consistent with assigned course load and release time.</p>
+
+                    <!-- Yes/No Teaching Question -->
+                    <div class="field-group">
+                        <label>Has the Evaluatee/Program Director taught during this evaluation period?</label>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this); toggleTeaching('yes')"><input type="radio" name="q35_teaching_yn" value="Yes" id="q35_yes"><label for="q35_yes">Yes</label></div>
+                            <div class="radio-option" onclick="selectRadio(this); toggleTeaching('no')"><input type="radio" name="q35_teaching_yn" value="No" id="q35_no"><label for="q35_no">No</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Original Teaching & Workload Score (always visible) -->
+                    <div class="field-group">
+                        <label>Teaching & Workload - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q36_teaching_pd_score" value="4" id="q36_4"><label for="q36_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q36_teaching_pd_score" value="3" id="q36_3"><label for="q36_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q36_teaching_pd_score" value="2" id="q36_2"><label for="q36_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q36_teaching_pd_score" value="1" id="q36_1"><label for="q36_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q36_teaching_pd_score" value="NA" id="q36_na"><label for="q36_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q37_teaching_pd_text">Teaching & Workload - Self-Assessment:</label>
+                        <textarea id="q37_teaching_pd_text" name="q37_teaching_pd_text" placeholder="Describe your teaching effectiveness, course management, and workload balance..."></textarea>
+                    </div>
+
+                    <!-- CONDITIONAL: Teaching Sub-Areas (shown only if Yes) -->
+                    <div class="teaching-conditional" id="teachingSubAreas">
+                        <h3 style="color:var(--baker-red); margin-bottom:16px;">Teaching Performance Sub-Areas</h3>
+
+                        <!-- Planning & Preparation -->
+                        <div style="background:var(--gray-50); border-radius:8px; padding:16px; margin-bottom:16px;">
+                            <h3 style="font-size:1rem; margin-bottom:4px;">Planning & Preparation</h3>
+                            <p class="section-description">Encompasses instructional design and assessment strategies aligned with Student Learning Outcomes (SLOs).</p>
+                            <div class="field-group">
+                                <label>Planning & Preparation - Self Assessment Score</label>
+                                <div class="radio-group">
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_pd" value="4"><label>4 Exceeds Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_pd" value="3"><label>3 Meets Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_pd" value="2"><label>2 Growth Opportunity</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_pd" value="1"><label>1 Does Not Meet Expectations</label></div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="q_teach_plan_pd_text">Evidence of Plan - Self-Assessment:</label>
+                                <textarea id="q_teach_plan_pd_text" name="q_teach_plan_pd_text" placeholder="Describe how you add resources beyond curriculum-provided materials, communicate module expectations, and connect to course SLOs..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Professional Expertise -->
+                        <div style="background:var(--gray-50); border-radius:8px; padding:16px; margin-bottom:16px;">
+                            <h3 style="font-size:1rem; margin-bottom:4px;">Professional Expertise</h3>
+                            <p class="section-description">Encompasses subject matter competence, modern technological literacy, and the career-specific behaviors expected in the field.</p>
+                            <div class="field-group">
+                                <label>Professional Expertise - Self Assessment Score</label>
+                                <div class="radio-group">
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_pd" value="4"><label>4 Exceeds Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_pd" value="3"><label>3 Meets Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_pd" value="2"><label>2 Growth Opportunity</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_pd" value="1"><label>1 Does Not Meet Expectations</label></div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="q_teach_expert_pd_text">Professional Experiences - Self-Assessment:</label>
+                                <textarea id="q_teach_expert_pd_text" name="q_teach_expert_pd_text" placeholder="Describe how you communicate and connect course content to real-world applications, share professional examples, and provide opportunities for students..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Learning Environment -->
+                        <div style="background:var(--gray-50); border-radius:8px; padding:16px; margin-bottom:16px;">
+                            <h3 style="font-size:1rem; margin-bottom:4px;">Learning Environment</h3>
+                            <p class="section-description">Encompasses the organization and structure of a course, as well as the expected course atmosphere of respect, collaboration, and intellectual curiosity that fosters successful learning.</p>
+                            <div class="field-group">
+                                <label>Learning Environment - Self Assessment Score</label>
+                                <div class="radio-group">
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_pd" value="4"><label>4 Exceeds Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_pd" value="3"><label>3 Meets Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_pd" value="2"><label>2 Growth Opportunity</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_pd" value="1"><label>1 Does Not Meet Expectations</label></div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="q_teach_environ_pd_text">Classroom Environment - Self-Assessment:</label>
+                                <textarea id="q_teach_environ_pd_text" name="q_teach_environ_pd_text" placeholder="Describe how you create a positive and supportive learning environment, ensure organization, and implement effective engagement activities..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Learning Facilitation -->
+                        <div style="background:var(--gray-50); border-radius:8px; padding:16px; margin-bottom:16px;">
+                            <h3 style="font-size:1rem; margin-bottom:4px;">Learning Facilitation</h3>
+                            <p class="section-description">Encompasses the implementation of instructional strategies that promote student learning.</p>
+                            <div class="field-group">
+                                <label>Learning Facilitation - Self Assessment Score</label>
+                                <div class="radio-group">
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_pd" value="4"><label>4 Exceeds Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_pd" value="3"><label>3 Meets Expectations</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_pd" value="2"><label>2 Growth Opportunity</label></div>
+                                    <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_pd" value="1"><label>1 Does Not Meet Expectations</label></div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="q_teach_facilit_pd_text">Implementing Instructional Strategies - Self-Assessment:</label>
+                                <textarea id="q_teach_facilit_pd_text" name="q_teach_facilit_pd_text" placeholder="Describe how you implement instructional strategies, check for understanding, give feedback, and scaffold AI-assisted learning..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervisor Teaching Section -->
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Teaching and Workload - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q38_teaching_sup_score" value="4" id="q38_4"><label for="q38_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q38_teaching_sup_score" value="3" id="q38_3"><label for="q38_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q38_teaching_sup_score" value="2" id="q38_2"><label for="q38_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q38_teaching_sup_score" value="1" id="q38_1"><label for="q38_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q38_teaching_sup_score" value="NA" id="q38_na"><label for="q38_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q39_teaching_sup_text">Teaching and Workload - Evaluator/Dean/Supervisor Comments</label>
+                        <textarea id="q39_teaching_sup_text" name="q39_teaching_sup_text" placeholder="Provide feedback on teaching and workload management..."></textarea>
+                    </div>
+
+                    <!-- Conditional Supervisor Teaching Sub-Scores -->
+                    <div class="teaching-conditional" id="teachingSubAreasSup">
+                        <h3 style="margin-bottom:16px;">Teaching Performance Sub-Area Scores</h3>
+                        <div style="background:#F0FDF4; border-radius:8px; padding:16px; margin-bottom:12px;">
+                            <label>Planning & Preparation - Evaluator/Dean/Supervisor Score</label>
+                            <div class="radio-group" style="margin-top:8px;">
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_sup" value="4"><label>4 Exceeds</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_sup" value="3"><label>3 Meets</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_sup" value="2"><label>2 Growth</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_plan_sup" value="1"><label>1 Does Not Meet</label></div>
+                            </div>
+                        </div>
+                        <div style="background:#F0FDF4; border-radius:8px; padding:16px; margin-bottom:12px;">
+                            <label>Professional Expertise - Evaluator/Dean/Supervisor Score</label>
+                            <div class="radio-group" style="margin-top:8px;">
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_sup" value="4"><label>4 Exceeds</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_sup" value="3"><label>3 Meets</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_sup" value="2"><label>2 Growth</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_expert_sup" value="1"><label>1 Does Not Meet</label></div>
+                            </div>
+                        </div>
+                        <div style="background:#F0FDF4; border-radius:8px; padding:16px; margin-bottom:12px;">
+                            <label>Learning Environment - Evaluator/Dean/Supervisor Score</label>
+                            <div class="radio-group" style="margin-top:8px;">
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_sup" value="4"><label>4 Exceeds</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_sup" value="3"><label>3 Meets</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_sup" value="2"><label>2 Growth</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_environ_sup" value="1"><label>1 Does Not Meet</label></div>
+                            </div>
+                        </div>
+                        <div style="background:#F0FDF4; border-radius:8px; padding:16px; margin-bottom:12px;">
+                            <label>Learning Facilitation - Evaluator/Dean/Supervisor Score</label>
+                            <div class="radio-group" style="margin-top:8px;">
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_sup" value="4"><label>4 Exceeds</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_sup" value="3"><label>3 Meets</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_sup" value="2"><label>2 Growth</label></div>
+                                <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q_teach_facilit_sup" value="1"><label>1 Does Not Meet</label></div>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="q_teach_sup_comments">Teaching Sub-Areas - Evaluator/Dean/Supervisor Comments</label>
+                            <textarea id="q_teach_sup_comments" name="q_teach_sup_comments" placeholder="Provide overall comments on teaching performance sub-areas..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(8)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(10)">Next: Program-Specific Goals &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 10: Program-Specific Goals -->
+            <div class="form-section" id="section-10">
+                <div class="form-card">
+                    <h2>Program-Specific Goals</h2>
+                    <p class="section-description">Please complete the Evaluatee/Program Director Self Assessments and the Evaluator/Dean/Supervisor Evaluations below. Describe how you or the Program Director you supervise identify and accomplish goals unique to your program, progress made, and next steps.</p>
+                    <div class="field-group">
+                        <label>Program-Specific Goals - Self Assessment</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q40_goals_pd_score" value="4" id="q40_4"><label for="q40_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q40_goals_pd_score" value="3" id="q40_3"><label for="q40_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q40_goals_pd_score" value="2" id="q40_2"><label for="q40_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q40_goals_pd_score" value="1" id="q40_1"><label for="q40_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q40_goals_pd_score" value="NA" id="q40_na"><label for="q40_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q41_goals_pd_text">Program-Specific Goals - Self-Assessment:</label>
+                        <textarea id="q41_goals_pd_text" name="q41_goals_pd_text" placeholder="Describe goals unique to your program, progress made, and next steps..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Program-Specific Goals - Evaluator/Dean/Supervisor Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q42_goals_sup_score" value="4" id="q42_4"><label for="q42_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q42_goals_sup_score" value="3" id="q42_3"><label for="q42_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q42_goals_sup_score" value="2" id="q42_2"><label for="q42_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q42_goals_sup_score" value="1" id="q42_1"><label for="q42_1">1 Does Not Meet Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q42_goals_sup_score" value="NA" id="q42_na"><label for="q42_na">NA</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q43_goals_sup_text">Program-Specific Goals - Evaluator/Dean/Supervisor Comments</label>
+                        <textarea id="q43_goals_sup_text" name="q43_goals_sup_text" placeholder="Provide feedback on program-specific goals..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(9)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(11)">Next: Overall Summary &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 11: Overall Summary & Development Plan -->
+            <div class="form-section" id="section-11">
+                <div class="form-card">
+                    <h2>Overall Summary</h2>
+                    <div class="field-group">
+                        <label>Evaluatee/Program Director Overall Self Assessment Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q44_overall_pd_score" value="4" id="q44_4"><label for="q44_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q44_overall_pd_score" value="3" id="q44_3"><label for="q44_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q44_overall_pd_score" value="2" id="q44_2"><label for="q44_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q44_overall_pd_score" value="1" id="q44_1"><label for="q44_1">1 Does Not Meet Expectations</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q45_overall_pd_text">Evaluatee/Program Director Overall Self Assessment Comments</label>
+                        <textarea id="q45_overall_pd_text" name="q45_overall_pd_text" placeholder="Provide your overall self-assessment comments..."></textarea>
+                    </div>
+                </div>
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <div class="field-group">
+                        <label>Evaluator/Dean/Supervisor Overall Assessment Score</label>
+                        <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:4px;">Mark only one oval.</p>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q46_overall_sup_score" value="4" id="q46_4"><label for="q46_4">4 Exceeds Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q46_overall_sup_score" value="3" id="q46_3"><label for="q46_3">3 Meets Expectations</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q46_overall_sup_score" value="2" id="q46_2"><label for="q46_2">2 Growth Opportunity</label></div>
+                            <div class="radio-option" onclick="selectRadio(this)"><input type="radio" name="q46_overall_sup_score" value="1" id="q46_1"><label for="q46_1">1 Does Not Meet Expectations</label></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="q47_overall_sup_text">Evaluator/Dean/Supervisor Overall Evaluation and Feedback</label>
+                        <textarea id="q47_overall_sup_text" name="q47_overall_sup_text" placeholder="Provide overall evaluation and feedback..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Next Steps - PD -->
+                <div class="form-card">
+                    <div style="margin-bottom:12px;"><span class="status-badge pd">Evaluatee/Program Director Section</span></div>
+                    <h2>Next Steps & Development Plan</h2>
+                    <div class="field-group"><label for="q48_strengths">Identified Strengths</label><textarea id="q48_strengths" name="q48_strengths" placeholder="List identified strengths..."></textarea></div>
+                    <div class="field-group"><label for="q49_growth">Areas for Growth or Improvement</label><textarea id="q49_growth" name="q49_growth" placeholder="Identify areas for growth or improvement..."></textarea></div>
+                    <div class="field-group"><label for="q50_actions">Action Steps and Support Needed</label><textarea id="q50_actions" name="q50_actions" placeholder="Describe action steps and support needed..."></textarea></div>
+                    <div class="field-group"><label for="q51_target_date">Target Completion Date</label><input type="date" id="q51_target_date" name="q51_target_date"></div>
+                </div>
+
+                <!-- Next Steps - Supervisor -->
+                <div class="form-card supervisor-section">
+                    <div style="margin-bottom:12px;"><span class="status-badge supervisor">Evaluator/Dean/Supervisor Section</span></div>
+                    <h2>Next Steps & Development Plan - Evaluator/Dean/Supervisor</h2>
+                    <div class="field-group"><label for="q52_sup_strengths">Identified Strengths</label><textarea id="q52_sup_strengths" name="q52_sup_strengths" placeholder="List identified strengths from the Evaluator/Dean/Supervisor perspective..."></textarea></div>
+                    <div class="field-group"><label for="q53_sup_growth">Areas for Growth or Improvement</label><textarea id="q53_sup_growth" name="q53_sup_growth" placeholder="Identify areas for growth or improvement..."></textarea></div>
+                    <div class="field-group"><label for="q54_sup_actions">Action Steps and Support Needed</label><textarea id="q54_sup_actions" name="q54_sup_actions" placeholder="Describe action steps and support needed..."></textarea></div>
+                    <div class="field-group"><label for="q55_sup_target_date">Target Completion Date</label><input type="date" id="q55_sup_target_date" name="q55_sup_target_date"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(10)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(12)">Next: Consensus Meeting &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 12: Consensus/Evaluation Meeting -->
+            <div class="form-section" id="section-12">
+                <div class="form-card consensus-section">
+                    <h2>Consensus / Evaluation Meeting</h2>
+                    <p class="section-description">This section documents the meeting in which the self-evaluation and supervisor evaluation are reviewed and discussed, and goals and action steps are agreed upon collectively. Both parties may contribute to this section.</p>
+                    <div class="field-group"><label for="q56_meeting_date">Date of Meeting</label><input type="date" id="q56_meeting_date" name="q56_meeting_date"></div>
+                    <div class="field-group"><label for="q57_attendees">Attendees</label><input type="text" id="q57_attendees" name="q57_attendees" placeholder="Names of all attendees..."></div>
+                    <div class="field-group"><label for="q58_discussion">Summary of Discussion Points</label><textarea id="q58_discussion" name="q58_discussion" placeholder="Summarize key discussion points from the evaluation meeting..."></textarea></div>
+                    <div class="field-group"><label for="q59_agreed_goals">Agreed-Upon Goals and Action Steps</label><textarea id="q59_agreed_goals" name="q59_agreed_goals" placeholder="Document the goals and action steps agreed upon by both parties..."></textarea></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                    <button class="btn btn-secondary" onclick="goToSection(11)">&larr; Back</button>
+                    <button class="btn btn-primary" onclick="goToSection(13)">Next: Agreement &rarr;</button>
+                </div>
+            </div>
+
+            <!-- SECTION 13: Agreement -->
+            <div class="form-section" id="section-13">
+                <div class="form-card">
+                    <h2>Acknowledgment & Agreement</h2>
+                    <div class="disclaimer-text">
+                        <p>By signing below, I acknowledge that I have received a copy of this evaluation/document. My signature confirms receipt only and does not necessarily indicate agreement with its contents.</p>
+                    </div>
+
+                    <!-- Evaluatee/Program Director Signature -->
+                    <div style="background:var(--gray-50); border-radius:8px; padding:20px; margin-bottom:20px;">
+                        <h3 style="color:var(--baker-red); font-size:1rem; margin-bottom:12px;">Evaluatee/Program Director</h3>
+                        <div class="field-group"><label for="q60_pd_signature">Typed Signature (Full Name)</label><input type="text" id="q60_pd_signature" name="q60_pd_signature" placeholder="Type your full name as signature..."></div>
+                        <div class="field-group"><label for="q61_pd_sign_date">Date</label><input type="date" id="q61_pd_sign_date" name="q61_pd_sign_date"></div>
+                    </div>
+
+                    <!-- Evaluator/Dean/Supervisor Signature -->
+                    <div style="background:#F0FDF4; border-radius:8px; padding:20px; margin-bottom:20px;">
+                        <h3 style="color:var(--success); font-size:1rem; margin-bottom:12px;">Evaluator/Dean/Supervisor</h3>
+                        <div class="field-group"><label for="q62_sup_signature">Typed Signature (Full Name)</label><input type="text" id="q62_sup_signature" name="q62_sup_signature" placeholder="Type your full name as signature..."></div>
+                        <div class="field-group"><label for="q63_sup_sign_date">Date</label><input type="date" id="q63_sup_sign_date" name="q63_sup_sign_date"></div>
+                    </div>
+
+                    <p style="font-size:0.85rem; color:var(--gray-500); font-style:italic;">Signing is not required to save or export this evaluation.</p>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:12px;">
+                    <button class="btn btn-secondary" onclick="goToSection(12)">&larr; Back</button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-primary" onclick="exportPDF()">&#128196; Export PDF</button>
+                        <button class="btn btn-success" onclick="submitForm()">&#10004; Submit Evaluation</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Rubric Side Panel -->
+    <button class="rubric-toggle" id="rubricToggle" onclick="toggleRubric()" aria-label="Toggle scoring guide">Scoring Guide</button>
+    <aside class="rubric-panel" id="rubricPanel" role="complementary" aria-label="Scoring Scale Reference">
+        <h3>Scoring Scale</h3>
+        <table class="rubric-table">
+            <thead><tr><th>Score</th><th>Descriptor</th></tr></thead>
+            <tbody>
+                <tr><td><span class="score-badge">4</span></td><td><strong>Exceeds Expectations</strong><br><small>Performance consistently exceeds standards and demonstrates exceptional initiative and leadership.</small></td></tr>
+                <tr><td><span class="score-badge">3</span></td><td><strong>Meets Expectations</strong><br><small>Performance consistently meets established standards and objectives.</small></td></tr>
+                <tr><td><span class="score-badge" style="background:var(--warning)">2</span></td><td><strong>Growth Opportunity</strong><br><small>Performance partially meets standards; improvement and development needed in specific areas.</small></td></tr>
+                <tr><td><span class="score-badge" style="background:var(--baker-red-light)">1</span></td><td><strong>Does Not Meet Expectations</strong><br><small>Performance does not meet established standards; immediate improvement required.</small></td></tr>
+                <tr><td><span style="font-weight:700; color:var(--gray-500);">N/A</span></td><td><strong>Not Applicable</strong><br><small>Area does not apply to current position or reporting period.</small></td></tr>
+            </tbody>
+        </table>
+        <button class="btn btn-secondary btn-sm" style="width:100%; margin-top:16px;" onclick="toggleRubric()">Close</button>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    // ==================== CONFIGURATION ====================
+    const MASTER_PASSWORD = 'BakerEval2026';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwemo4RzOa3r3ZmcyadaBODhFfBZ1pCLj22nNuc466BWPPpT23NIfM9-dZbAHAlBFmt5A/exec';
+
+    // ==================== STATE ====================
+    let currentSection = 0;
+    let currentRole = '';
+    let currentEvalCode = '';
+
+    // ==================== LOGIN ====================
+    function updateLoginView() {
+        const role = document.getElementById('loginRole').value;
+        const codeSection = document.getElementById('codeSection');
+        const codeInput = document.getElementById('evalCode');
+        const codeHelp = document.getElementById('codeHelp');
+        document.getElementById('loginError').style.display = 'none';
+        if (role === 'pd') {
+            codeSection.style.display = 'block';
+            codeInput.placeholder = 'Leave blank to start NEW evaluation, or enter code to continue';
+            codeHelp.textContent = 'Starting a new evaluation? Leave this blank. Returning? Enter your existing code.';
+        } else if (role === 'supervisor') {
+            codeSection.style.display = 'block';
+            codeInput.placeholder = 'Enter the code shared by the Evaluatee/Program Director';
+            codeHelp.textContent = 'The Program Director will share their evaluation code with you.';
+        } else { codeSection.style.display = 'none'; }
+    }
+
+    function generateEvalCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'BC-';
+        for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        return code;
+    }
+
+    function handleLogin() {
+        const password = document.getElementById('masterPassword').value;
+        const role = document.getElementById('loginRole').value;
+        const code = document.getElementById('evalCode').value.trim().toUpperCase();
+        if (!role) { showLoginError('Please select your role (Step 1).'); return; }
+        if (!password) { showLoginError('Please enter the access password (Step 2).'); return; }
+        if (password !== MASTER_PASSWORD) { showLoginError('Invalid access password. Please check with your administrator.'); return; }
+        if (role === 'supervisor') {
+            if (!code || !code.startsWith('BC-') || code.length < 9) { showLoginError('As an Evaluator/Dean/Supervisor, you must enter the evaluation code provided by the Program Director (e.g., BC-A7X9K2).'); return; }
+            currentRole = role; currentEvalCode = code; loadSavedData(code); enterForm();
+        } else if (role === 'pd') {
+            currentRole = role;
+            if (code && code.startsWith('BC-') && code.length >= 9) { currentEvalCode = code; loadSavedData(code); }
+            else { currentEvalCode = generateEvalCode(); }
+            enterForm();
+        }
+    }
+
+    function showLoginError(msg) { const el = document.getElementById('loginError'); el.textContent = msg; el.style.display = 'block'; }
+
+    function enterForm() {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainForm').style.display = 'block';
+        document.getElementById('displayCode').textContent = currentEvalCode;
+        if (currentRole === 'supervisor') {
+            document.getElementById('evalCodeBanner').querySelector('.code-label').textContent = 'Evaluation Code';
+        }
+        document.getElementById('evalCodeBanner').style.display = 'block';
+        applyRolePermissions();
+        goToSection(0);
+    }
+
+    function applyRolePermissions() {
+        const pdFields = ['q7_leadership_pd_score','q8_leadership_pd_text','q11_quality_pd_score','q12_quality_pd_text',
+            'q15_faculty_pd_score','q16_faculty_pd_text','q19_student_pd_score','q20_student_pd_text',
+            'q23_ops_pd_score','q24_ops_pd_text','q27_collab_pd_score','q28_collab_pd_text',
+            'q31_profdev_pd_score','q32_profdev_pd_text','q36_teaching_pd_score','q37_teaching_pd_text',
+            'q40_goals_pd_score','q41_goals_pd_text','q44_overall_pd_score','q45_overall_pd_text',
+            'q48_strengths','q49_growth','q50_actions','q51_target_date',
+            'q_teach_plan_pd','q_teach_plan_pd_text','q_teach_expert_pd','q_teach_expert_pd_text',
+            'q_teach_environ_pd','q_teach_environ_pd_text','q_teach_facilit_pd','q_teach_facilit_pd_text',
+            'q35_teaching_yn','q60_pd_signature','q61_pd_sign_date'];
+
+        const supFields = ['q9_leadership_sup_score','q10_leadership_sup_text','q13_quality_sup_score','q14_quality_sup_text',
+            'q17_faculty_sup_score','q18_faculty_sup_text','q21_student_sup_score','q22_student_sup_text',
+            'q25_ops_sup_score','q26_ops_sup_text','q29_collab_sup_score','q30_collab_sup_text',
+            'q33_profdev_sup_score','q34_profdev_sup_text','q38_teaching_sup_score','q39_teaching_sup_text',
+            'q42_goals_sup_score','q43_goals_sup_text','q46_overall_sup_score','q47_overall_sup_text',
+            'q52_sup_strengths','q53_sup_growth','q54_sup_actions','q55_sup_target_date',
+            'q_teach_plan_sup','q_teach_expert_sup','q_teach_environ_sup','q_teach_facilit_sup','q_teach_sup_comments',
+            'q62_sup_signature','q63_sup_sign_date'];
+
+        const fieldsToLock = currentRole === 'supervisor' ? pdFields : supFields;
+        fieldsToLock.forEach(fieldName => {
+            const el = document.querySelector(`[name="${fieldName}"]`) || document.getElementById(fieldName);
+            if (el) {
+                if (el.tagName === 'TEXTAREA' || el.type === 'text' || el.type === 'date') {
+                    el.readOnly = true; el.style.background = 'var(--gray-50)'; el.style.opacity = '0.7';
+                }
+            }
+            document.querySelectorAll(`input[name="${fieldName}"]`).forEach(radio => {
+                if (radio.type === 'radio') {
+                    radio.disabled = true;
+                    const opt = radio.closest('.radio-option');
+                    if (opt) { opt.style.opacity = '0.6'; opt.style.cursor = 'default'; opt.onclick = null; }
+                }
+            });
+        });
+    }
+
+    function logout() {
+        if (confirm('Are you sure you want to log out? Make sure you have saved your progress.')) {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('mainForm').style.display = 'none';
+            currentRole = ''; currentEvalCode = '';
+        }
+    }
+
+    // ==================== TEACHING TOGGLE ====================
+    function toggleTeaching(val) {
+        const pdAreas = document.getElementById('teachingSubAreas');
+        const supAreas = document.getElementById('teachingSubAreasSup');
+        if (val === 'yes') { pdAreas.classList.add('visible'); supAreas.classList.add('visible'); }
+        else { pdAreas.classList.remove('visible'); supAreas.classList.remove('visible'); }
+    }
+
+    // ==================== NAVIGATION ====================
+    function goToSection(index) {
+        document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(`section-${index}`).classList.add('active');
+        document.querySelectorAll('.section-nav button').forEach((btn, i) => btn.classList.toggle('active', i === index));
+        currentSection = index; updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const total = 14;
+        const pct = Math.round(((currentSection + 1) / total) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = `Section ${currentSection + 1} of ${total}`;
+    }
+
+    // ==================== RADIO HELPER ====================
+    function selectRadio(el) {
+        const radio = el.querySelector('input[type="radio"]');
+        if (radio && !radio.disabled) {
+            radio.checked = true;
+            el.closest('.radio-group').querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+    }
+
+    // ==================== SAVE/LOAD ====================
+    function collectFormData() {
+        const data = { evalCode: currentEvalCode, role: currentRole, timestamp: new Date().toISOString() };
+        document.querySelectorAll('input[type="text"], input[type="email"], input[type="date"], textarea, select').forEach(el => {
+            if (el.name || el.id) data[el.name || el.id] = el.value;
+        });
+        document.querySelectorAll('input[type="radio"]:checked').forEach(el => { data[el.name] = el.value; });
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(el => {
+            if (!data[el.name]) data[el.name] = [];
+            if (Array.isArray(data[el.name])) data[el.name].push(el.value);
+        });
+        return data;
+    }
+
+    function saveProgress() {
+        const data = collectFormData();
+        localStorage.setItem(`baker_eval_${currentEvalCode}`, JSON.stringify(data));
+        if (APPS_SCRIPT_URL) saveToGoogleSheets(data);
+        showToast('Progress saved successfully!', 'success');
+    }
+
+    function loadSavedData(code) {
+        const saved = localStorage.getItem(`baker_eval_${code}`);
+        if (saved) restoreFormData(JSON.parse(saved));
+        if (APPS_SCRIPT_URL) loadFromGoogleSheets(code);
+    }
+
+    function restoreFormData(data) {
+        Object.keys(data).forEach(key => {
+            if (['evalCode','role','timestamp'].includes(key)) return;
+            const el = document.querySelector(`[name="${key}"]`) || document.getElementById(key);
+            if (el && (el.type === 'text' || el.type === 'email' || el.type === 'date' || el.tagName === 'TEXTAREA')) { el.value = data[key]; return; }
+            const radio = document.querySelector(`input[name="${key}"][value="${data[key]}"]`);
+            if (radio) { radio.checked = true; const opt = radio.closest('.radio-option'); if (opt) { opt.closest('.radio-group').querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected')); opt.classList.add('selected'); } return; }
+            if (Array.isArray(data[key])) { data[key].forEach(val => { const cb = document.querySelector(`input[name="${key}"][value="${val}"]`); if (cb) cb.checked = true; }); }
+        });
+        // Restore teaching toggle
+        if (data.q35_teaching_yn === 'Yes') toggleTeaching('yes');
+    }
+
+    // ==================== GOOGLE SHEETS ====================
+    async function saveToGoogleSheets(data) {
+        if (!APPS_SCRIPT_URL) return;
+        try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', data: data }) }); }
+        catch (e) { console.log('Google Sheets save error:', e); }
+    }
+
+    async function loadFromGoogleSheets(code) {
+        if (!APPS_SCRIPT_URL) return;
+        try { const r = await fetch(`${APPS_SCRIPT_URL}?action=load&code=${code}`); const d = await r.json(); if (d && d.success) restoreFormData(d.formData); }
+        catch (e) { console.log('Google Sheets load error:', e); }
+    }
+
+    // ==================== PDF EXPORT ====================
+    function exportPDF() {
+        const data = collectFormData();
+        const scoreLabels = { '4': 'Exceeds Expectations', '3': 'Meets Expectations', '2': 'Growth Opportunity', '1': 'Does Not Meet Expectations', 'NA': 'Not Applicable' };
+        const logo = document.querySelector('.header-logo') ? document.querySelector('.header-logo').src : '';
+
+        let styles = 'body{font-family:Segoe UI,Arial,sans-serif;max-width:800px;margin:0 auto;padding:40px;color:#1A1A1A;line-height:1.6;font-size:14px;}';
+        styles += '.header{text-align:center;border-bottom:3px solid #BE1E2D;padding-bottom:20px;margin-bottom:30px;}.header h1{color:#BE1E2D;font-size:1.4rem;margin:10px 0;}.header img{height:60px;}';
+        styles += '.section{margin-bottom:25px;page-break-inside:avoid;}.section h2{color:#BE1E2D;font-size:1.1rem;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-bottom:12px;}';
+        styles += '.field{margin-bottom:10px;}.field-label{font-weight:600;color:#374151;font-size:0.85rem;}.field-value{margin-top:3px;padding:6px 10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:4px;min-height:20px;}';
+        styles += '.score{display:inline-block;background:#BE1E2D;color:white;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:600;}';
+        styles += '.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}';
+        styles += '.disclaimer{background:#F9FAFB;border:1px solid #E5E7EB;padding:12px;border-radius:6px;font-style:italic;font-size:0.85rem;color:#6B7280;margin-bottom:16px;}';
+        styles += '.sig-block{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px;}';
+        styles += '.sig-item{border-bottom:1px solid #374151;padding-bottom:4px;}';
+        styles += '@media print{body{padding:20px;}.no-print{display:none;}}';
+        styles += '.print-btn{background:#BE1E2D;color:white;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:1rem;margin-bottom:20px;}';
+
+        let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Baker College Program Director Performance Evaluation<' + '/title>';
+        html += '<style>' + styles + '<' + '/style><' + '/head><body>';
+        html += '<button class="print-btn no-print" onclick="window.print()">Print / Save as PDF<' + '/button>';
+        html += '<div class="header"><img src="' + logo + '" alt="Baker College"><h1>Program Director Performance Evaluation<' + '/h1><' + '/div>';
+        html += `<div class="section"><h2>General Information</h2><div class="info-grid">
+            <div class="field"><span class="field-label">Email:</span><div class="field-value">${data.q1_email||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluatee/Program Director:</span><div class="field-value">${data.q2_evaluatee||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Program:</span><div class="field-value">${data.q3_program||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluator/Dean/Supervisor:</span><div class="field-value">${data.q4_evaluator||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluation Period:</span><div class="field-value">${data.q5_period||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Date:</span><div class="field-value">${data.q6_date||'\u2014'}</div></div>
+        </div></div>`;
+
+        const sections = [
+            {title:'1. Leadership and Management',pd:'q7_leadership_pd_score',pt:'q8_leadership_pd_text',ss:'q9_leadership_sup_score',st:'q10_leadership_sup_text'},
+            {title:'Program Quality & Accreditation',pd:'q11_quality_pd_score',pt:'q12_quality_pd_text',ss:'q13_quality_sup_score',st:'q14_quality_sup_text'},
+            {title:'Faculty Support & Development',pd:'q15_faculty_pd_score',pt:'q16_faculty_pd_text',ss:'q17_faculty_sup_score',st:'q18_faculty_sup_text'},
+            {title:'Student Success & Retention',pd:'q19_student_pd_score',pt:'q20_student_pd_text',ss:'q21_student_sup_score',st:'q22_student_sup_text'},
+            {title:'Operational Effectiveness',pd:'q23_ops_pd_score',pt:'q24_ops_pd_text',ss:'q25_ops_sup_score',st:'q26_ops_sup_text'},
+            {title:'Collaboration & College Engagement',pd:'q27_collab_pd_score',pt:'q28_collab_pd_text',ss:'q29_collab_sup_score',st:'q30_collab_sup_text'},
+            {title:'Professional Development',pd:'q31_profdev_pd_score',pt:'q32_profdev_pd_text',ss:'q33_profdev_sup_score',st:'q34_profdev_sup_text'},
+            {title:'Teaching & Workload',pd:'q36_teaching_pd_score',pt:'q37_teaching_pd_text',ss:'q38_teaching_sup_score',st:'q39_teaching_sup_text'},
+            {title:'Program-Specific Goals',pd:'q40_goals_pd_score',pt:'q41_goals_pd_text',ss:'q42_goals_sup_score',st:'q43_goals_sup_text'}
+        ];
+
+        sections.forEach(sec => {
+            const ps = data[sec.pd]||'—', sv = data[sec.ss]||'—';
+            html += `<div class="section"><h2>${sec.title}</h2>
+                <div class="field"><span class="field-label">Self Score:</span> <span class="score">${ps}${ps!=='—'&&ps!=='NA'?' - '+(scoreLabels[ps]||''):''}</span></div>
+                <div class="field"><span class="field-label">Self-Assessment:</span><div class="field-value">${(data[sec.pt]||'—').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Supervisor Score:</span> <span class="score">${sv}${sv!=='—'&&sv!=='NA'?' - '+(scoreLabels[sv]||''):''}</span></div>
+                <div class="field"><span class="field-label">Supervisor Comments:</span><div class="field-value">${(data[sec.st]||'—').replace(/\n/g,'<br>')}</div></div>
+            </div>`;
+        });
+
+        // Teaching sub-areas if applicable
+        if (data.q35_teaching_yn === 'Yes') {
+            html += `<div class="section"><h2>Teaching Performance Sub-Areas</h2>
+                <div class="field"><span class="field-label">Planning & Preparation (Self/Sup):</span> <span class="score">${data.q_teach_plan_pd||'—'}</span> / <span class="score">${data.q_teach_plan_sup||'—'}</span></div>
+                <div class="field"><span class="field-label">Evidence of Plan:</span><div class="field-value">${(data.q_teach_plan_pd_text||'—').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Professional Expertise (Self/Sup):</span> <span class="score">${data.q_teach_expert_pd||'—'}</span> / <span class="score">${data.q_teach_expert_sup||'—'}</span></div>
+                <div class="field"><span class="field-label">Professional Experiences:</span><div class="field-value">${(data.q_teach_expert_pd_text||'—').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Learning Environment (Self/Sup):</span> <span class="score">${data.q_teach_environ_pd||'—'}</span> / <span class="score">${data.q_teach_environ_sup||'—'}</span></div>
+                <div class="field"><span class="field-label">Classroom Environment:</span><div class="field-value">${(data.q_teach_environ_pd_text||'—').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Learning Facilitation (Self/Sup):</span> <span class="score">${data.q_teach_facilit_pd||'—'}</span> / <span class="score">${data.q_teach_facilit_sup||'—'}</span></div>
+                <div class="field"><span class="field-label">Instructional Strategies:</span><div class="field-value">${(data.q_teach_facilit_pd_text||'—').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Supervisor Comments:</span><div class="field-value">${(data.q_teach_sup_comments||'—').replace(/\n/g,'<br>')}</div></div>
+            </div>`;
+        }
+
+        // Overall Summary
+        html += `<div class="section"><h2>Overall Summary</h2>
+            <div class="field"><span class="field-label">PD Overall Score:</span> <span class="score">${data.q44_overall_pd_score||'—'}</span></div>
+            <div class="field"><span class="field-label">PD Overall Comments:</span><div class="field-value">${(data.q45_overall_pd_text||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Supervisor Overall Score:</span> <span class="score">${data.q46_overall_sup_score||'—'}</span></div>
+            <div class="field"><span class="field-label">Supervisor Feedback:</span><div class="field-value">${(data.q47_overall_sup_text||'—').replace(/\n/g,'<br>')}</div></div>
+        </div>`;
+
+        // Development Plans
+        html += `<div class="section"><h2>Next Steps & Development Plan - Evaluatee/Program Director</h2>
+            <div class="field"><span class="field-label">Strengths:</span><div class="field-value">${(data.q48_strengths||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Areas for Growth:</span><div class="field-value">${(data.q49_growth||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Action Steps:</span><div class="field-value">${(data.q50_actions||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Target Date:</span><div class="field-value">${data.q51_target_date||'—'}</div></div>
+        </div>`;
+        html += `<div class="section"><h2>Next Steps & Development Plan - Evaluator/Dean/Supervisor</h2>
+            <div class="field"><span class="field-label">Strengths:</span><div class="field-value">${(data.q52_sup_strengths||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Areas for Growth:</span><div class="field-value">${(data.q53_sup_growth||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Action Steps:</span><div class="field-value">${(data.q54_sup_actions||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Target Date:</span><div class="field-value">${data.q55_sup_target_date||'—'}</div></div>
+        </div>`;
+
+        // Consensus Meeting
+        html += `<div class="section"><h2>Consensus / Evaluation Meeting</h2>
+            <div class="field"><span class="field-label">Date of Meeting:</span><div class="field-value">${data.q56_meeting_date||'—'}</div></div>
+            <div class="field"><span class="field-label">Attendees:</span><div class="field-value">${data.q57_attendees||'—'}</div></div>
+            <div class="field"><span class="field-label">Discussion Points:</span><div class="field-value">${(data.q58_discussion||'—').replace(/\n/g,'<br>')}</div></div>
+            <div class="field"><span class="field-label">Agreed-Upon Goals:</span><div class="field-value">${(data.q59_agreed_goals||'—').replace(/\n/g,'<br>')}</div></div>
+        </div>`;
+
+        // Agreement
+        html += `<div class="section"><h2>Acknowledgment & Agreement</h2>
+            <div class="disclaimer">By signing below, I acknowledge that I have received a copy of this evaluation/document. My signature confirms receipt only and does not necessarily indicate agreement with its contents.</div>
+            <div class="sig-block">
+                <div><span class="field-label">Evaluatee/Program Director:</span><div class="sig-item">${data.q60_pd_signature||'—'}</div><small>Date: ${data.q61_pd_sign_date||'—'}</small></div>
+                <div><span class="field-label">Evaluator/Dean/Supervisor:</span><div class="sig-item">${data.q62_sup_signature||'—'}</div><small>Date: ${data.q63_sup_sign_date||'—'}</small></div>
+            </div>
+        </div>`;
+
+        html += `<div style="margin-top:40px;padding-top:20px;border-top:2px solid #E5E7EB;text-align:center;color:#6B7280;font-size:0.8rem;">
+            <p>Evaluation Code: <strong>${currentEvalCode}</strong></p>
+            <p>Generated on ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</p>
+            <p>Baker College Program Director Performance Evaluation</p>
+        </div></body></html>`;
+
+        // Create blob and open in new tab
+        const blob = new Blob([html], {type: 'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast('PDF preview opened. Use Print / Save as PDF button or Ctrl+P to save.', 'success');
+    }
+
+    // ==================== SUBMIT ====================
+    function submitForm() {
+        const data = collectFormData();
+        if (!data.q1_email) { showToast('Please enter an email address before submitting.',''); goToSection(0); return; }
+        localStorage.setItem(`baker_eval_${currentEvalCode}`, JSON.stringify(data));
+        if (APPS_SCRIPT_URL) saveToGoogleSheets(data);
+        showToast('Evaluation submitted successfully!', 'success');
+    }
+
+    // ==================== UTILITIES ====================
+    function toggleRubric() { document.getElementById('rubricPanel').classList.toggle('open'); }
+    function copyCode() { navigator.clipboard.writeText(currentEvalCode).then(() => showToast('Code copied!','success')).catch(() => { const t=document.createElement('textarea'); t.value=currentEvalCode; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); showToast('Code copied!','success'); }); }
+    function showToast(msg, type) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast' + (type === 'success' ? ' success' : ''); t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); }
+
+    // Auto-save every 60 seconds
+    setInterval(() => { if (currentEvalCode) { const data = collectFormData(); localStorage.setItem(`baker_eval_${currentEvalCode}`, JSON.stringify(data)); } }, 60000);
+
+    // Escape key closes rubric
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('rubricPanel').classList.remove('open'); });
+    </script>
+</body>
+</html>
