@@ -1334,25 +1334,26 @@
         else if (sectionType === 'supervisor') { fieldKeys = supFieldKeys; sectionLabel = 'Evaluator/Dean/Supervisor'; }
         else { fieldKeys = consensusFieldKeys; sectionLabel = 'Consensus/Agreement'; }
 
-        // Build section-specific data
-        const sectionData = { evalCode: currentEvalCode, submissionType: sectionType, timestamp: new Date().toISOString() };
-        fieldKeys.forEach(key => { if (data[key] !== undefined) sectionData[key] = data[key]; });
+        // Send ALL form data (not just section-specific) so the full evaluation is saved
+        const fullData = { evalCode: currentEvalCode, submissionType: sectionType, timestamp: new Date().toISOString() };
+        Object.keys(data).forEach(key => { if (data[key] !== undefined && data[key] !== '') fullData[key] = data[key]; });
 
         // Save to localStorage
         localStorage.setItem(`baker_eval_${currentEvalCode}`, JSON.stringify(data));
 
-        // Save to Google Sheets
+        // Save to Google Sheets - send full data
         if (APPS_SCRIPT_URL) {
             try {
-                const payload = encodeURIComponent(JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData }));
+                const jsonStr = JSON.stringify({ action: 'submit', submissionType: sectionType, data: fullData });
+                const payload = encodeURIComponent(jsonStr);
                 const url = `${APPS_SCRIPT_URL}?payload=${payload}`;
                 if (url.length > 8000) {
-                    const chunks = chunkString(JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData }), 5000);
+                    const chunks = chunkString(jsonStr, 5000);
                     for (let i = 0; i < chunks.length; i++) {
-                        const chunkUrl = `${APPS_SCRIPT_URL}?action=saveChunk&code=${sectionData.evalCode}&chunk=${i}&total=${chunks.length}&payload=${encodeURIComponent(chunks[i])}`;
+                        const chunkUrl = `${APPS_SCRIPT_URL}?action=saveChunk&code=${fullData.evalCode}&chunk=${i}&total=${chunks.length}&payload=${encodeURIComponent(chunks[i])}`;
                         await fetch(chunkUrl, { mode: 'cors' });
                     }
-                    await fetch(`${APPS_SCRIPT_URL}?action=assembleChunks&code=${sectionData.evalCode}&submissionType=${sectionType}`, { mode: 'cors' });
+                    await fetch(`${APPS_SCRIPT_URL}?action=assembleChunks&code=${fullData.evalCode}&submissionType=${sectionType}`, { mode: 'cors' });
                 } else {
                     await fetch(url, { mode: 'cors' });
                 }
