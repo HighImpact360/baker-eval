@@ -1,183 +1,91 @@
-# Baker College Program Director Performance Evaluation Form
+# Baker College Evaluation Form: Google Sheets Setup Guide
 
-## Setup Instructions
+This guide will walk you through setting up the Google Apps Script backend. This script connects your HTML form to Google Sheets so that all evaluation data is securely saved.
 
----
-
-### Overview
-
-This is a complete, interactive HTML form for the Baker College Program Director Performance Evaluation. It includes:
-
-- All 52 questions across 13 sections matching the original form exactly
-- Unique evaluation code system for PD/Dean collaboration
-- Role-based permissions (PD sees their sections editable, Dean sees theirs)
-- AI Assist button on all narrative fields (polishes existing text)
-- PDF export generating a combined evaluation document
-- Scoring rubric as a persistent slide-out reference panel
-- Google Sheets backend via Google Apps Script
-- ADA compliant design with Baker College branding
-- Auto-save every 60 seconds + manual save button
+The new script creates a **Master Log** sheet to track all evaluations at a glance, and automatically creates a **separate, dedicated sheet tab** for each evaluation code (e.g., "BC-A7X9K2").
 
 ---
 
-### Files Included
+## Step 1: Prepare Your Google Sheet
 
-| File | Purpose |
-|------|---------|
-| `index.html` | The complete form (single-file, self-contained HTML) |
-| `google-apps-script.js` | Backend code to deploy as a Google Apps Script Web App |
-| `SETUP_INSTRUCTIONS.md` | This file |
+1. Go to [Google Sheets](https://sheets.google.com) and create a **Blank spreadsheet**.
+2. Name the spreadsheet something clear, like **"Baker College PD Evaluations 2026"**.
+3. Leave this browser tab open.
 
 ---
 
-### Step 1: Set Up Google Apps Script Backend
+## Step 2: Open the Apps Script Editor
 
-1. Go to [Google Apps Script](https://script.google.com)
-2. Click **"New Project"**
-3. Delete the default `Code.gs` content
-4. Copy the entire contents of `google-apps-script.js` and paste it into the editor
-5. Click **"Save"** (name the project "Baker College PD Evaluation Backend")
-6. Click **"Run"** > Select `testSetup` function > Click **"Run"**
-   - Grant permissions when prompted (this creates the Google Sheet)
-7. Click **"Deploy"** > **"New deployment"**
-8. Click the gear icon and select **"Web app"**
-9. Set:
-   - **Description**: "Baker College PD Evaluation API"
-   - **Execute as**: Me
-   - **Who has access**: Anyone
-10. Click **"Deploy"**
-11. Copy the **Web App URL** (looks like `https://script.google.com/macros/s/ABC.../exec`)
+1. In your Google Sheet, look at the top menu bar.
+2. Click on **Extensions**.
+3. From the dropdown menu, click **Apps Script**.
+4. A new browser tab will open showing the Apps Script editor. You will see a file named `Code.gs` with a small block of default code.
 
 ---
 
-### Step 2: Configure the HTML Form
+## Step 3: Paste the Custom Code
 
-1. Open `index.html` in a text editor
-2. Find this line near the top of the `<script>` section (around line 1495):
-   ```javascript
-   const APPS_SCRIPT_URL = '';
-   ```
-3. Paste your Web App URL between the quotes:
-   ```javascript
-   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_ID_HERE/exec';
-   ```
-4. (Optional) Change the master password on the line above:
-   ```javascript
-   const MASTER_PASSWORD = 'BakerEval2026';
-   ```
-5. Save the file
+1. In the Apps Script editor, **delete all the default code** in the `Code.gs` file. The editor should be completely empty.
+2. Open the `google-apps-script.js` file provided in your download folder.
+3. **Copy the entire contents** of that file.
+4. **Paste** the copied code into the empty `Code.gs` editor.
+5. Click the **Save** icon (it looks like a floppy disk) at the top of the editor, or press `Ctrl+S` (Windows) / `Cmd+S` (Mac).
+6. At the top left, click on "Untitled project" and rename it to **"Baker Eval Backend"**.
 
 ---
 
-### Step 3: Host the Form
+## Step 4: Deploy as a Web App
 
-#### Option A: Embed in Google Sites (Recommended)
-
-1. Upload `index.html` to a web hosting service. Free options:
-   - **GitHub Pages**: Create a repository, upload the file, enable Pages
-   - **Netlify**: Drag and drop the file at [netlify.com/drop](https://app.netlify.com/drop)
-   - **Google Cloud Storage**: Upload as a public static file
-2. Copy the hosted URL
-3. In your Google Site:
-   - Click **Insert** > **Embed** > **Embed code**
-   - Paste: `<iframe src="YOUR_HOSTED_URL" width="100%" height="900" frameborder="0" allow="clipboard-write"></iframe>`
-   - Adjust height as needed (recommend 900-1200px)
-
-#### Option B: Direct Link
-
-Simply host the HTML file on any web server and share the direct URL with users.
+1. In the top right corner of the Apps Script editor, click the blue **Deploy** button.
+2. Select **New deployment** from the dropdown menu.
+3. In the dialog box that appears, click the **gear icon** next to "Select type".
+4. Check the box for **Web app**.
+5. Fill out the configuration form exactly as follows:
+   * **Description:** `Baker Eval API v3`
+   * **Execute as:** `Me` (This ensures the script runs under your Google account and saves to your sheet).
+   * **Who has access:** `Anyone` (This is critical. If not set to "Anyone", the form will be blocked from saving data).
+6. Click the blue **Deploy** button at the bottom right.
 
 ---
 
-### Step 4: Configure AI Assist (Optional)
+## Step 5: Authorize the Script
 
-The AI Assist feature uses OpenAI's API to refine narrative text. Users will be prompted to enter their API key the first time they click "AI Assist." The key is stored locally in their browser.
-
-To pre-configure an API key for all users, find this line in the JavaScript:
-```javascript
-const apiKey = localStorage.getItem('baker_openai_key');
-```
-You can add a default key above it, but be aware this exposes the key in the HTML source.
-
-**Recommended approach**: Let each user enter their own key when prompted, or provide it to them separately.
+1. After clicking Deploy, Google will ask you to authorize the script. Click **Authorize access**.
+2. Select your Google account from the list.
+3. You will likely see a warning screen saying "Google hasn't verified this app".
+4. Click the small **Advanced** link at the bottom of the warning.
+5. Click the link that says **Go to Baker Eval Backend (unsafe)**.
+6. Scroll down and click **Allow** to grant the script permission to edit your Google Sheet.
 
 ---
 
-### How It Works
+## Step 6: Copy the Web App URL
 
-#### Collaboration Flow
-
-1. **Program Director** logs in with the master password and selects "Program Director" role
-2. System generates a unique **Evaluation Code** (e.g., BC-A7X9K2)
-3. PD completes their self-assessment sections (scores + narratives)
-4. PD clicks **Save** and shares the code with their Dean/Supervisor
-5. **Dean/Supervisor** logs in, selects "Continue with Code," enters the evaluation code
-6. Dean sees PD's entries (read-only) and completes their sections
-7. Dean clicks **Save**
-8. Either party can click **Export PDF** to generate the combined document
-
-#### Data Storage
-
-- **Local**: Form data is saved to browser localStorage (auto-saves every 60 seconds)
-- **Cloud**: When Google Apps Script URL is configured, data also saves to Google Sheets
-- **Google Sheet** columns match all 52 form fields plus metadata (evalCode, timestamps, completion status)
-
-#### Security Notes
-
-- The master password is stored in the HTML file (client-side only)
-- For production use, consider implementing server-side authentication
-- The evaluation code system provides collaboration without individual accounts
-- Google Sheets data is accessible to whoever owns the Apps Script deployment
+1. Once authorization is complete, the deployment dialog will update.
+2. You will see a section labeled **Web app** with a long URL underneath it (it starts with `https://script.google.com/macros/s/...`).
+3. Click the **Copy** button below the URL.
+4. Keep this URL safe—you will need it if you ever host the HTML form yourself. *(Note: If I am deploying the form to GitHub Pages for you, I have already embedded this URL in the code).*
 
 ---
 
-### Customization
+## Step 7: Verify the Setup
 
-#### Change Master Password
-Edit line ~1494 in `index.html`:
-```javascript
-const MASTER_PASSWORD = 'YourNewPassword';
-```
-
-#### Change Baker College Colors
-Edit the CSS variables at the top of the file:
-```css
---baker-red: #BE1E2D;
---baker-red-dark: #9A1824;
---baker-red-light: #E8323F;
-```
-
-#### Add/Remove Sections
-Each section is a `<div class="form-section" id="section-X">` block. Follow the existing pattern to add or modify sections.
+1. Go back to your original Google Sheet tab.
+2. You don't need to manually create any tabs or columns. The script handles everything automatically.
+3. To test it, open your live evaluation form (e.g., the GitHub Pages link).
+4. Log in as a Program Director, fill out a few fields, and click **Save Progress**.
+5. Check your Google Sheet. You should instantly see two new tabs created:
+   * **Master Log:** Showing the evaluation code and its "IN PROGRESS" status.
+   * **A specific tab (e.g., "BC-XXXXXX"):** Containing all the data you just saved.
 
 ---
 
-### ADA Compliance Features
+## How to Update the Script in the Future
 
-- Skip-to-content link
-- ARIA labels on all interactive elements
-- Role attributes on navigation and form regions
-- Keyboard navigation support (Escape to close modals/panels)
-- Color contrast ratio exceeding 4.5:1 for all text
-- Focus indicators on all interactive elements
-- Semantic HTML structure
-- Screen reader compatible form labels
-- Responsive design for mobile/tablet access
-
----
-
-### Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| "Invalid access password" | Check the `MASTER_PASSWORD` variable in the HTML |
-| Data not saving to Sheets | Verify the `APPS_SCRIPT_URL` is correct and the Apps Script is deployed |
-| AI Assist not working | Ensure a valid OpenAI API key is entered |
-| Form not loading in Google Sites | Ensure the hosting URL uses HTTPS |
-| PDF export blocked | Allow pop-ups for the hosting domain |
-
----
-
-### Support
-
-For questions about this form, contact your Baker College IT department or the form administrator.
+If you ever need to change the code in the Apps Script editor:
+1. Make your changes and click **Save**.
+2. You **MUST** redeploy for the changes to take effect.
+3. Click **Deploy** → **Manage deployments**.
+4. Click the **pencil (edit) icon** next to your active deployment.
+5. Under the "Version" dropdown, select **New version**.
+6. Click **Deploy**. (The URL will remain the same).

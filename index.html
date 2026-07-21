@@ -87,7 +87,9 @@
         .login-screen h1 { color: var(--baker-red); font-size: 1.4rem; margin: 16px 0 8px; }
         .login-screen p { color: var(--gray-500); margin-bottom: 24px; font-size: 0.92rem; }
         .login-screen .logo-large { height: 70px; margin-bottom: 8px; }
-        .rubric-toggle { position: fixed; right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: right center; background: var(--baker-red); color: var(--white); border: none; padding: 8px 16px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 0.8rem; font-weight: 600; z-index: 999; }
+        .rubric-toggle { position: fixed; right: 0; top: 50%; transform: translateY(-50%); background: var(--baker-red); color: var(--white); border: none; padding: 14px 18px; border-radius: 8px 0 0 8px; cursor: pointer; font-size: 0.95rem; font-weight: 700; z-index: 999; box-shadow: -3px 2px 10px rgba(190,30,45,0.4); writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; transition: all 0.3s; animation: pulseTab 2s ease-in-out infinite; }
+        .rubric-toggle:hover { padding-right: 24px; background: #a01825; box-shadow: -4px 3px 15px rgba(190,30,45,0.6); }
+        @keyframes pulseTab { 0%, 100% { box-shadow: -3px 2px 10px rgba(190,30,45,0.4); } 50% { box-shadow: -3px 2px 20px rgba(190,30,45,0.7); } }
         .rubric-panel { position: fixed; right: -320px; top: 0; width: 320px; height: 100%; background: var(--white); box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 1001; padding: 24px; overflow-y: auto; transition: right 0.3s; }
         .rubric-panel.open { right: 0; }
         .rubric-panel h3 { color: var(--baker-red); margin-bottom: 16px; }
@@ -933,7 +935,7 @@
     </div>
 
     <!-- Rubric Side Panel -->
-    <button class="rubric-toggle" id="rubricToggle" onclick="toggleRubric()" aria-label="Toggle scoring guide">Scoring Guide</button>
+    <button class="rubric-toggle" id="rubricToggle" onclick="toggleRubric()" aria-label="Toggle scoring guide">📋 Scoring Guide</button>
     <aside class="rubric-panel" id="rubricPanel" role="complementary" aria-label="Scoring Scale Reference">
         <h3>Scoring Scale</h3>
         <table class="rubric-table">
