@@ -12,17 +12,88 @@
 
 // ==================== WEB APP HANDLERS ====================
 
+// Temporary storage for chunks (uses CacheService)
 function doGet(e) {
-  var action = (e.parameter && e.parameter.action) || '';
+  var params = e.parameter || {};
+  var action = params.action || '';
   
+  // Handle payload-based requests (save/submit via GET)
+  if (params.payload) {
+    try {
+      var decoded = decodeURIComponent(params.payload);
+      var payload = JSON.parse(decoded);
+      var payloadAction = payload.action || 'save';
+      var data = payload.data || {};
+      var submissionType = payload.submissionType || '';
+      
+      if (payloadAction === 'submit') {
+        return submitEvaluation(data, submissionType);
+      }
+      if (payloadAction === 'save') {
+        return saveProgress(data);
+      }
+    } catch (err) {
+      return jsonResponse({ success: false, error: 'Payload parse error: ' + err.toString() });
+    }
+  }
+  
+  // Handle chunked data (for large payloads)
+  if (action === 'saveChunk') {
+    return saveChunk(params.code, params.chunk, params.total, params.payload);
+  }
+  if (action === 'assembleChunks') {
+    return assembleChunks(params.code, params.submissionType || '');
+  }
+  
+  // Handle load and check
   if (action === 'load') {
-    return loadEvaluation(e.parameter.code);
+    return loadEvaluation(params.code);
   }
   if (action === 'check') {
-    return checkCode(e.parameter.code);
+    return checkCode(params.code);
   }
   
   return jsonResponse({ success: true, message: 'Baker College PD Evaluation API v3 running.' });
+}
+
+// ==================== CHUNKING SUPPORT ====================
+
+function saveChunk(code, chunkIndex, totalChunks, payload) {
+  var cache = CacheService.getScriptCache();
+  var key = 'chunk_' + code + '_' + chunkIndex;
+  cache.put(key, payload, 300); // Cache for 5 minutes
+  cache.put('chunk_total_' + code, totalChunks, 300);
+  return jsonResponse({ success: true, message: 'Chunk ' + chunkIndex + ' saved.' });
+}
+
+function assembleChunks(code, submissionType) {
+  var cache = CacheService.getScriptCache();
+  var total = parseInt(cache.get('chunk_total_' + code) || '0');
+  var assembled = '';
+  
+  for (var i = 0; i < total; i++) {
+    var key = 'chunk_' + code + '_' + i;
+    var chunk = cache.get(key);
+    if (chunk) {
+      assembled += decodeURIComponent(chunk);
+      cache.remove(key);
+    }
+  }
+  cache.remove('chunk_total_' + code);
+  
+  try {
+    var payload = JSON.parse(assembled);
+    var data = payload.data || {};
+    var payloadSubmissionType = payload.submissionType || submissionType;
+    
+    if (payload.action === 'submit') {
+      return submitEvaluation(data, payloadSubmissionType);
+    } else {
+      return saveProgress(data);
+    }
+  } catch (err) {
+    return jsonResponse({ success: false, error: 'Assembly error: ' + err.toString() });
+  }
 }
 
 function doPost(e) {

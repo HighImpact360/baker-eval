@@ -956,7 +956,7 @@
     <script>
     // ==================== CONFIGURATION ====================
     const MASTER_PASSWORD = 'BakerEval2026';
-    const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/baker.edu/s/AKfycbw7yZHdURQ_15I8M9OchXMMrT4e7IWAJ3138NkXq08_AwLBKx7oaBfThU42s2ma9FO6hQ/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw7yZHdURQ_15I8M9OchXMMrT4e7IWAJ3138NkXq08_AwLBKx7oaBfThU42s2ma9FO6hQ/exec';
 
     // ==================== STATE ====================
     let currentSection = 0;
@@ -1143,8 +1143,30 @@
     // ==================== GOOGLE SHEETS ====================
     async function saveToGoogleSheets(data) {
         if (!APPS_SCRIPT_URL) return;
-        try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', data: data }) }); }
+        try {
+            const payload = encodeURIComponent(JSON.stringify({ action: 'save', data: data }));
+            const url = `${APPS_SCRIPT_URL}?payload=${payload}`;
+            if (url.length > 8000) {
+                // If too long for GET, chunk it
+                const chunks = chunkString(JSON.stringify({ action: 'save', data: data }), 5000);
+                for (let i = 0; i < chunks.length; i++) {
+                    const chunkUrl = `${APPS_SCRIPT_URL}?action=saveChunk&code=${data.evalCode}&chunk=${i}&total=${chunks.length}&payload=${encodeURIComponent(chunks[i])}`;
+                    await fetch(chunkUrl, { mode: 'cors' });
+                }
+                await fetch(`${APPS_SCRIPT_URL}?action=assembleChunks&code=${data.evalCode}`, { mode: 'cors' });
+            } else {
+                await fetch(url, { mode: 'cors' });
+            }
+        }
         catch (e) { console.log('Google Sheets save error:', e); }
+    }
+
+    function chunkString(str, size) {
+        const chunks = [];
+        for (let i = 0; i < str.length; i += size) {
+            chunks.push(str.substring(i, i + size));
+        }
+        return chunks;
     }
 
     async function loadFromGoogleSheets(code) {
@@ -1322,11 +1344,18 @@
         // Save to Google Sheets
         if (APPS_SCRIPT_URL) {
             try {
-                await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST', mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData })
-                });
+                const payload = encodeURIComponent(JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData }));
+                const url = `${APPS_SCRIPT_URL}?payload=${payload}`;
+                if (url.length > 8000) {
+                    const chunks = chunkString(JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData }), 5000);
+                    for (let i = 0; i < chunks.length; i++) {
+                        const chunkUrl = `${APPS_SCRIPT_URL}?action=saveChunk&code=${sectionData.evalCode}&chunk=${i}&total=${chunks.length}&payload=${encodeURIComponent(chunks[i])}`;
+                        await fetch(chunkUrl, { mode: 'cors' });
+                    }
+                    await fetch(`${APPS_SCRIPT_URL}?action=assembleChunks&code=${sectionData.evalCode}&submissionType=${sectionType}`, { mode: 'cors' });
+                } else {
+                    await fetch(url, { mode: 'cors' });
+                }
             } catch (e) { console.log('Submit error:', e); }
         }
 
