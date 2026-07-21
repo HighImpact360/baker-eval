@@ -858,6 +858,16 @@
                     <div class="field-group"><label for="q55_sup_target_date">Target Completion Date</label><input type="date" id="q55_sup_target_date" name="q55_sup_target_date"></div>
                 </div>
 
+                <!-- Submit Buttons for PD and Dean -->
+                <div class="form-card" style="background:#FEF2F2; border-left-color:var(--baker-red);">
+                    <h3 style="color:var(--baker-red); margin-bottom:12px;">Submit Your Section</h3>
+                    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:16px;">Click the appropriate button below to officially submit your portion of the evaluation. This will save your data to the system and generate a downloadable PDF of your section.</p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button class="btn btn-primary" onclick="submitSection('pd')" style="padding:12px 24px;">&#10004; Submit Evaluatee/Program Director</button>
+                        <button class="btn btn-success" onclick="submitSection('supervisor')" style="padding:12px 24px;">&#10004; Submit Evaluator/Dean/Supervisor</button>
+                    </div>
+                </div>
+
                 <div style="display:flex; justify-content:space-between; margin-top:16px;">
                     <button class="btn btn-secondary" onclick="goToSection(10)">&larr; Back</button>
                     <button class="btn btn-primary" onclick="goToSection(12)">Next: Consensus Meeting &rarr;</button>
@@ -905,12 +915,18 @@
                     <p style="font-size:0.85rem; color:var(--gray-500); font-style:italic;">Signing is not required to save or export this evaluation.</p>
                 </div>
 
+                <!-- Submit Consensus/Agreement -->
+                <div class="form-card" style="background:#F0FDF4; border-left-color:var(--success);">
+                    <h3 style="color:var(--success); margin-bottom:12px;">Submit Consensus & Agreement</h3>
+                    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:16px;">Click below to submit the Consensus Meeting and Agreement section. This finalizes the collaborative portion of the evaluation.</p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button class="btn btn-success" onclick="submitSection('consensus')" style="padding:12px 24px;">&#10004; Submit Consensus/Agreement</button>
+                        <button class="btn btn-primary" onclick="exportPDF()">&#128196; Export Complete PDF</button>
+                    </div>
+                </div>
+
                 <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:12px;">
                     <button class="btn btn-secondary" onclick="goToSection(12)">&larr; Back</button>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="btn btn-primary" onclick="exportPDF()">&#128196; Export PDF</button>
-                        <button class="btn btn-success" onclick="submitForm()">&#10004; Submit Evaluation</button>
-                    </div>
                 </div>
             </div>
         </main>
@@ -1261,12 +1277,213 @@
     }
 
     // ==================== SUBMIT ====================
-    function submitForm() {
+    async function submitSection(sectionType) {
         const data = collectFormData();
         if (!data.q1_email) { showToast('Please enter an email address before submitting.',''); goToSection(0); return; }
+
+        // Define which fields belong to each section
+        const pdFieldKeys = ['q1_email','q2_evaluatee','q3_program','q4_evaluator','q5_period','q6_date',
+            'q7_leadership_pd_score','q8_leadership_pd_text','q11_quality_pd_score','q12_quality_pd_text',
+            'q15_faculty_pd_score','q16_faculty_pd_text','q19_student_pd_score','q20_student_pd_text',
+            'q23_ops_pd_score','q24_ops_pd_text','q27_collab_pd_score','q28_collab_pd_text',
+            'q31_profdev_pd_score','q32_profdev_pd_text','q35_teaching_yn','q36_teaching_pd_score','q37_teaching_pd_text',
+            'q_teach_plan_pd','q_teach_plan_pd_text','q_teach_expert_pd','q_teach_expert_pd_text',
+            'q_teach_environ_pd','q_teach_environ_pd_text','q_teach_facilit_pd','q_teach_facilit_pd_text',
+            'q40_goals_pd_score','q41_goals_pd_text','q44_overall_pd_score','q45_overall_pd_text',
+            'q48_strengths','q49_growth','q50_actions','q51_target_date','q60_pd_signature','q61_pd_sign_date'];
+
+        const supFieldKeys = ['q1_email','q2_evaluatee','q3_program','q4_evaluator','q5_period','q6_date',
+            'q9_leadership_sup_score','q10_leadership_sup_text','q13_quality_sup_score','q14_quality_sup_text',
+            'q17_faculty_sup_score','q18_faculty_sup_text','q21_student_sup_score','q22_student_sup_text',
+            'q25_ops_sup_score','q26_ops_sup_text','q29_collab_sup_score','q30_collab_sup_text',
+            'q33_profdev_sup_score','q34_profdev_sup_text','q38_teaching_sup_score','q39_teaching_sup_text',
+            'q_teach_plan_sup','q_teach_expert_sup','q_teach_environ_sup','q_teach_facilit_sup','q_teach_sup_comments',
+            'q42_goals_sup_score','q43_goals_sup_text','q46_overall_sup_score','q47_overall_sup_text',
+            'q52_sup_strengths','q53_sup_growth','q54_sup_actions','q55_sup_target_date','q62_sup_signature','q63_sup_sign_date'];
+
+        const consensusFieldKeys = ['q1_email','q2_evaluatee','q3_program','q4_evaluator','q5_period','q6_date',
+            'q56_meeting_date','q57_attendees','q58_discussion','q59_agreed_goals',
+            'q60_pd_signature','q61_pd_sign_date','q62_sup_signature','q63_sup_sign_date'];
+
+        let fieldKeys, sectionLabel;
+        if (sectionType === 'pd') { fieldKeys = pdFieldKeys; sectionLabel = 'Evaluatee/Program Director'; }
+        else if (sectionType === 'supervisor') { fieldKeys = supFieldKeys; sectionLabel = 'Evaluator/Dean/Supervisor'; }
+        else { fieldKeys = consensusFieldKeys; sectionLabel = 'Consensus/Agreement'; }
+
+        // Build section-specific data
+        const sectionData = { evalCode: currentEvalCode, submissionType: sectionType, timestamp: new Date().toISOString() };
+        fieldKeys.forEach(key => { if (data[key] !== undefined) sectionData[key] = data[key]; });
+
+        // Save to localStorage
         localStorage.setItem(`baker_eval_${currentEvalCode}`, JSON.stringify(data));
-        if (APPS_SCRIPT_URL) saveToGoogleSheets(data);
-        showToast('Evaluation submitted successfully!', 'success');
+
+        // Save to Google Sheets
+        if (APPS_SCRIPT_URL) {
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'submit', submissionType: sectionType, data: sectionData })
+                });
+            } catch (e) { console.log('Submit error:', e); }
+        }
+
+        showToast(`${sectionLabel} section submitted successfully!`, 'success');
+
+        // Generate section-specific PDF
+        generateSectionPDF(sectionType, data);
+    }
+
+    function generateSectionPDF(sectionType, data) {
+        const scoreLabels = { '4': 'Exceeds Expectations', '3': 'Meets Expectations', '2': 'Growth Opportunity', '1': 'Does Not Meet Expectations', 'NA': 'Not Applicable' };
+        const logo = document.querySelector('.header-logo') ? document.querySelector('.header-logo').src : '';
+
+        let styles = 'body{font-family:Segoe UI,Arial,sans-serif;max-width:800px;margin:0 auto;padding:40px;color:#1A1A1A;line-height:1.6;font-size:14px;}';
+        styles += '.header{text-align:center;border-bottom:3px solid #BE1E2D;padding-bottom:20px;margin-bottom:30px;}.header h1{color:#BE1E2D;font-size:1.4rem;margin:10px 0;}.header img{height:60px;}';
+        styles += '.section{margin-bottom:25px;page-break-inside:avoid;}.section h2{color:#BE1E2D;font-size:1.1rem;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-bottom:12px;}';
+        styles += '.field{margin-bottom:10px;}.field-label{font-weight:600;color:#374151;font-size:0.85rem;}.field-value{margin-top:3px;padding:6px 10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:4px;min-height:20px;}';
+        styles += '.score{display:inline-block;background:#BE1E2D;color:white;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:600;}';
+        styles += '.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}';
+        styles += '.disclaimer{background:#F9FAFB;border:1px solid #E5E7EB;padding:12px;border-radius:6px;font-style:italic;font-size:0.85rem;color:#6B7280;margin-bottom:16px;}';
+        styles += '.sig-block{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px;}';
+        styles += '.sig-item{border-bottom:1px solid #374151;padding-bottom:4px;}';
+        styles += '@media print{body{padding:20px;}.no-print{display:none;}}';
+        styles += '.print-btn{background:#BE1E2D;color:white;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:1rem;margin-bottom:20px;}';
+        styles += '.section-badge{display:inline-block;background:#BE1E2D;color:white;padding:4px 12px;border-radius:4px;font-size:0.85rem;font-weight:600;margin-bottom:16px;}';
+
+        let sectionTitle;
+        if (sectionType === 'pd') sectionTitle = 'Evaluatee/Program Director Self-Assessment';
+        else if (sectionType === 'supervisor') sectionTitle = 'Evaluator/Dean/Supervisor Evaluation';
+        else sectionTitle = 'Consensus Meeting & Agreement';
+
+        let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + sectionTitle + ' - Baker College<' + '/title>';
+        html += '<style>' + styles + '<' + '/style><' + '/head><body>';
+        html += '<button class="print-btn no-print" onclick="window.print()">Print / Save as PDF<' + '/button>';
+        html += '<div class="header"><img src="' + logo + '" alt="Baker College"><h1>Program Director Performance Evaluation<' + '/h1>';
+        html += '<div class="section-badge">' + sectionTitle + '<' + '/div><' + '/div>';
+
+        // General Info (always included)
+        html += `<div class="section"><h2>General Information</h2><div class="info-grid">
+            <div class="field"><span class="field-label">Email:</span><div class="field-value">${data.q1_email||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluatee/Program Director:</span><div class="field-value">${data.q2_evaluatee||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Program:</span><div class="field-value">${data.q3_program||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluator/Dean/Supervisor:</span><div class="field-value">${data.q4_evaluator||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Evaluation Period:</span><div class="field-value">${data.q5_period||'\u2014'}</div></div>
+            <div class="field"><span class="field-label">Date:</span><div class="field-value">${data.q6_date||'\u2014'}</div></div>
+        </div></div>`;
+
+        if (sectionType === 'pd') {
+            // PD Self-Assessment sections
+            const pdSections = [
+                {title:'1. Leadership and Management',score:'q7_leadership_pd_score',text:'q8_leadership_pd_text'},
+                {title:'2. Program Quality & Accreditation',score:'q11_quality_pd_score',text:'q12_quality_pd_text'},
+                {title:'3. Faculty Support & Development',score:'q15_faculty_pd_score',text:'q16_faculty_pd_text'},
+                {title:'4. Student Success & Retention',score:'q19_student_pd_score',text:'q20_student_pd_text'},
+                {title:'5. Operational Effectiveness',score:'q23_ops_pd_score',text:'q24_ops_pd_text'},
+                {title:'6. Collaboration & College Engagement',score:'q27_collab_pd_score',text:'q28_collab_pd_text'},
+                {title:'7. Professional Development',score:'q31_profdev_pd_score',text:'q32_profdev_pd_text'},
+                {title:'8. Teaching & Workload',score:'q36_teaching_pd_score',text:'q37_teaching_pd_text'},
+                {title:'9. Program-Specific Goals',score:'q40_goals_pd_score',text:'q41_goals_pd_text'}
+            ];
+            pdSections.forEach(sec => {
+                const s = data[sec.score]||'\u2014';
+                html += `<div class="section"><h2>${sec.title}</h2>
+                    <div class="field"><span class="field-label">Self-Assessment Score:</span> <span class="score">${s}${s!=='\u2014'&&s!=='NA'?' - '+(scoreLabels[s]||''):''}</span></div>
+                    <div class="field"><span class="field-label">Self-Assessment Narrative:</span><div class="field-value">${(data[sec.text]||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                </div>`;
+            });
+            if (data.q35_teaching_yn === 'Yes') {
+                html += `<div class="section"><h2>Teaching Performance Sub-Areas (Self)</h2>
+                    <div class="field"><span class="field-label">Planning & Preparation:</span> <span class="score">${data.q_teach_plan_pd||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Evidence:</span><div class="field-value">${(data.q_teach_plan_pd_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                    <div class="field"><span class="field-label">Professional Expertise:</span> <span class="score">${data.q_teach_expert_pd||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Evidence:</span><div class="field-value">${(data.q_teach_expert_pd_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                    <div class="field"><span class="field-label">Learning Environment:</span> <span class="score">${data.q_teach_environ_pd||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Evidence:</span><div class="field-value">${(data.q_teach_environ_pd_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                    <div class="field"><span class="field-label">Learning Facilitation:</span> <span class="score">${data.q_teach_facilit_pd||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Evidence:</span><div class="field-value">${(data.q_teach_facilit_pd_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                </div>`;
+            }
+            html += `<div class="section"><h2>Overall Self-Assessment</h2>
+                <div class="field"><span class="field-label">Overall Score:</span> <span class="score">${data.q44_overall_pd_score||'\u2014'}</span></div>
+                <div class="field"><span class="field-label">Overall Comments:</span><div class="field-value">${(data.q45_overall_pd_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+            </div>`;
+            html += `<div class="section"><h2>Next Steps & Development Plan</h2>
+                <div class="field"><span class="field-label">Strengths:</span><div class="field-value">${(data.q48_strengths||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Areas for Growth:</span><div class="field-value">${(data.q49_growth||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Action Steps:</span><div class="field-value">${(data.q50_actions||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Target Date:</span><div class="field-value">${data.q51_target_date||'\u2014'}</div></div>
+            </div>`;
+        }
+
+        else if (sectionType === 'supervisor') {
+            const supSections = [
+                {title:'1. Leadership and Management',score:'q9_leadership_sup_score',text:'q10_leadership_sup_text'},
+                {title:'2. Program Quality & Accreditation',score:'q13_quality_sup_score',text:'q14_quality_sup_text'},
+                {title:'3. Faculty Support & Development',score:'q17_faculty_sup_score',text:'q18_faculty_sup_text'},
+                {title:'4. Student Success & Retention',score:'q21_student_sup_score',text:'q22_student_sup_text'},
+                {title:'5. Operational Effectiveness',score:'q25_ops_sup_score',text:'q26_ops_sup_text'},
+                {title:'6. Collaboration & College Engagement',score:'q29_collab_sup_score',text:'q30_collab_sup_text'},
+                {title:'7. Professional Development',score:'q33_profdev_sup_score',text:'q34_profdev_sup_text'},
+                {title:'8. Teaching & Workload',score:'q38_teaching_sup_score',text:'q39_teaching_sup_text'},
+                {title:'9. Program-Specific Goals',score:'q42_goals_sup_score',text:'q43_goals_sup_text'}
+            ];
+            supSections.forEach(sec => {
+                const s = data[sec.score]||'\u2014';
+                html += `<div class="section"><h2>${sec.title}</h2>
+                    <div class="field"><span class="field-label">Supervisor Score:</span> <span class="score">${s}${s!=='\u2014'&&s!=='NA'?' - '+(scoreLabels[s]||''):''}</span></div>
+                    <div class="field"><span class="field-label">Supervisor Comments:</span><div class="field-value">${(data[sec.text]||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                </div>`;
+            });
+            if (data.q35_teaching_yn === 'Yes') {
+                html += `<div class="section"><h2>Teaching Performance Sub-Areas (Supervisor)</h2>
+                    <div class="field"><span class="field-label">Planning & Preparation:</span> <span class="score">${data.q_teach_plan_sup||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Professional Expertise:</span> <span class="score">${data.q_teach_expert_sup||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Learning Environment:</span> <span class="score">${data.q_teach_environ_sup||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Learning Facilitation:</span> <span class="score">${data.q_teach_facilit_sup||'\u2014'}</span></div>
+                    <div class="field"><span class="field-label">Supervisor Comments:</span><div class="field-value">${(data.q_teach_sup_comments||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                </div>`;
+            }
+            html += `<div class="section"><h2>Overall Supervisor Evaluation</h2>
+                <div class="field"><span class="field-label">Overall Score:</span> <span class="score">${data.q46_overall_sup_score||'\u2014'}</span></div>
+                <div class="field"><span class="field-label">Overall Feedback:</span><div class="field-value">${(data.q47_overall_sup_text||'\u2014').replace(/\n/g,'<br>')}</div></div>
+            </div>`;
+            html += `<div class="section"><h2>Next Steps & Development Plan</h2>
+                <div class="field"><span class="field-label">Strengths:</span><div class="field-value">${(data.q52_sup_strengths||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Areas for Growth:</span><div class="field-value">${(data.q53_sup_growth||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Action Steps:</span><div class="field-value">${(data.q54_sup_actions||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Target Date:</span><div class="field-value">${data.q55_sup_target_date||'\u2014'}</div></div>
+            </div>`;
+        }
+
+        else if (sectionType === 'consensus') {
+            html += `<div class="section"><h2>Consensus / Evaluation Meeting</h2>
+                <div class="field"><span class="field-label">Date of Meeting:</span><div class="field-value">${data.q56_meeting_date||'\u2014'}</div></div>
+                <div class="field"><span class="field-label">Attendees:</span><div class="field-value">${data.q57_attendees||'\u2014'}</div></div>
+                <div class="field"><span class="field-label">Discussion Points:</span><div class="field-value">${(data.q58_discussion||'\u2014').replace(/\n/g,'<br>')}</div></div>
+                <div class="field"><span class="field-label">Agreed-Upon Goals:</span><div class="field-value">${(data.q59_agreed_goals||'\u2014').replace(/\n/g,'<br>')}</div></div>
+            </div>`;
+            html += `<div class="section"><h2>Acknowledgment & Agreement</h2>
+                <div class="disclaimer">By signing below, I acknowledge that I have received a copy of this evaluation/document. My signature confirms receipt only and does not necessarily indicate agreement with its contents.</div>
+                <div class="sig-block">
+                    <div><span class="field-label">Evaluatee/Program Director:</span><div class="sig-item">${data.q60_pd_signature||'\u2014'}</div><small>Date: ${data.q61_pd_sign_date||'\u2014'}</small></div>
+                    <div><span class="field-label">Evaluator/Dean/Supervisor:</span><div class="sig-item">${data.q62_sup_signature||'\u2014'}</div><small>Date: ${data.q63_sup_sign_date||'\u2014'}</small></div>
+                </div>
+            </div>`;
+        }
+
+        html += `<div style="margin-top:40px;padding-top:20px;border-top:2px solid #E5E7EB;text-align:center;color:#6B7280;font-size:0.8rem;">
+            <p>Evaluation Code: <strong>${currentEvalCode}</strong></p>
+            <p>Submission Type: <strong>${sectionTitle}</strong></p>
+            <p>Generated on ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</p>
+            <p>Baker College Program Director Performance Evaluation</p>
+        </div></body></html>`;
+
+        const blob = new Blob([html], {type: 'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
     }
 
     // ==================== UTILITIES ====================
